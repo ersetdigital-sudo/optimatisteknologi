@@ -18,7 +18,8 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "jaijtmsdvlkkayguryla.supabase.co",
+        // Gambar QRIS dari admin tersimpan di Storage project Supabase milik toko ini.
+        hostname: new URL(process.env.NEXT_PUBLIC_SUPABASE_URL || "https://hpuqargdivqhneifrfau.supabase.co").hostname,
         pathname: "/storage/v1/object/public/**",
       },
     ],

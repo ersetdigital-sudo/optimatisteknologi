@@ -6,6 +6,7 @@ import { BrandImage } from "@/components/BrandImage";
 import { PaymentModal } from "@/components/payment/PaymentModal";
 import { OPERATORS, detectOperator } from "@/data/operators";
 import { rp } from "@/lib/format";
+import { itemLabel } from "@/lib/item-label";
 import type { ProductCatalog, ProductField, ProductItem } from "@/types";
 
 type Selection = { group: number; item: number };
@@ -182,15 +183,22 @@ export function ProductView({
 
   return (
     <>
-      <main className="mx-auto grid max-w-6xl items-start gap-x-8 gap-y-6 px-5 py-10 pb-28 lg:grid-cols-[380px_1fr] lg:grid-rows-[auto_1fr] lg:pb-10">
-        <div className="space-y-4">
-          <div className="card bg-gradient-to-br from-[#0d5a54] to-panel p-5 sm:p-6">
-            <p className="text-xs tracking-[0.2em] text-mint uppercase">Layanan</p>
-            <h1 className="mt-2 text-2xl font-extrabold sm:text-3xl">{catalog.title}</h1>
-            <p className="mt-2 text-xs text-mut sm:mt-3 sm:text-sm">{catalog.desc}</p>
-          </div>
+      <main className="mx-auto grid max-w-6xl items-start gap-x-8 gap-y-6 px-5 py-8 pb-28 lg:grid-cols-[380px_1fr] lg:grid-rows-[auto_auto_1fr] lg:pb-10">
+        <header className="rounded-card bg-lime p-4 text-bg sm:p-8 lg:col-span-2">
+          <h1 className="text-2xl leading-tight font-extrabold sm:text-5xl">{catalog.title}</h1>
+          <p className="mt-2 max-w-xl text-xs text-bg/80 sm:text-base">{catalog.desc}</p>
+          <ul className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-bold sm:mt-4 sm:gap-2 sm:text-sm">
+            {["Tanpa daftar akun", "Bayar pakai QRIS", "Status bisa dicek kapan saja"].map((point) => (
+              <li key={point} className="flex items-center gap-1.5 rounded-full bg-bg/10 px-2.5 py-1 sm:px-3 sm:py-1.5">
+                <span aria-hidden="true">✓</span>
+                {point}
+              </li>
+            ))}
+          </ul>
+        </header>
 
-          <div className="card p-6">
+        <div className="lg:row-start-2">
+          <div className="card p-5 sm:p-6">
             <p className="text-sm font-bold">
               <span className="text-lime">1.</span> {targetLabel}
             </p>
@@ -331,7 +339,7 @@ export function ProductView({
           </div>
         </div>
 
-        <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-2">
           <p className="mb-5 text-sm font-bold">
             <span className="text-lime">2.</span> Pilih produk
           </p>
@@ -382,35 +390,54 @@ export function ProductView({
 
                 return (
                   <section key={group.name}>
-                    <div className="mb-3 flex items-baseline justify-between gap-3">
+                    <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3">
                       <h2 className="text-lg font-bold">{group.name}</h2>
                       {group.note ? <span className="text-xs text-mut">{group.note}</span> : null}
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                       {group.items.map((item, itemIndex) => {
                         const isSelected =
                           selected?.group === groupIndex && selected?.item === itemIndex;
+                        const { head, sub } = itemLabel(item.name);
                         return (
                           <button
                             key={item.name}
                             type="button"
                             onClick={() => choose(groupIndex, itemIndex)}
                             aria-pressed={isSelected}
-                            className={`flex flex-col rounded-2xl border p-3 text-left transition ${
-                              isSelected
-                                ? "border-lime bg-lime/10 shadow-[0_0_0_3px_rgba(240,237,229,0.18)]"
-                                : "border-white/10 bg-panel hover:border-lime/50 hover:bg-white/5"
+                            aria-label={`${item.name}, ${rp(item.price)}`}
+                            className={`flex cursor-pointer flex-col overflow-hidden rounded-2xl text-left transition hover:-translate-y-0.5 ${
+                              isSelected ? "bg-lime text-bg" : "bg-panel hover:bg-[#0d5a54]"
                             }`}
                           >
-                            <span className="text-sm leading-tight font-bold">{item.name}</span>
-                            {item.note ? (
-                              <span className="mt-1 text-[11px] leading-tight text-mut">
-                                {item.note}
+                            <span className="flex-1 px-3.5 pt-3.5 pb-3">
+                              <span
+                                className={`hd block leading-tight font-extrabold break-words ${
+                                  head.length > 8 ? "text-base" : "text-2xl sm:text-3xl"
+                                }`}
+                              >
+                                {head}
                               </span>
-                            ) : null}
-                            <span className="mt-auto pt-1.5 font-bold text-lime">
+                              {[sub, item.note].filter(Boolean).map((line) => (
+                                <span
+                                  key={line}
+                                  className={`mt-1 block text-[11px] leading-snug ${isSelected ? "text-bg/75" : "text-mut"}`}
+                                >
+                                  {line}
+                                </span>
+                              ))}
+                            </span>
+                            <span
+                              className={`relative flex items-center justify-between gap-2 border-t-2 border-dashed px-3.5 py-2.5 text-sm font-bold ${
+                                isSelected ? "border-bg/30" : "border-bg bg-white/5 text-lime"
+                              }`}
+                            >
+                              {/* Dua lekukan sobekan voucher */}
+                              <span aria-hidden="true" className="absolute -top-[9px] -left-2 h-4 w-4 rounded-full bg-bg" />
+                              <span aria-hidden="true" className="absolute -top-[9px] -right-2 h-4 w-4 rounded-full bg-bg" />
                               {rp(item.price)}
+                              {isSelected ? <span aria-hidden="true">✓</span> : null}
                             </span>
                           </button>
                         );
@@ -423,7 +450,7 @@ export function ProductView({
           </AnimatePresence>
         </div>
 
-        <div className="card hidden p-6 lg:sticky lg:top-24 lg:block">
+        <div className="card hidden p-6 lg:sticky lg:top-24 lg:row-start-3 lg:block">
           <p className="text-sm font-bold">
             <span className="text-lime">3.</span> Ringkasan
           </p>

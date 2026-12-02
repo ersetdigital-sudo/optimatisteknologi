@@ -361,6 +361,12 @@ export function PaymentModal({
                   )}
                 </div>
 
+                {methods.length === 0 ? (
+                  <p className="mt-4 rounded-2xl border border-amber/30 bg-amber/10 px-3.5 py-3 text-sm text-amber">
+                    Pembayaran belum aktif di toko ini, jadi belum ada yang perlu kamu bayar. Coba lagi nanti.
+                  </p>
+                ) : null}
+
                 {SECTIONS.map((section) => {
                   const items = methods.filter((item) => item.type === section.key);
                   if (items.length === 0) return null;
