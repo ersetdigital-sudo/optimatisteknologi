@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { QUICK_TABS } from "@/data/products";
-import { rp } from "@/lib/format";
 
 type TabKey = (typeof QUICK_TABS)[number]["key"];
 
@@ -17,11 +16,6 @@ export function QuickTopup() {
     () => QUICK_TABS.find((t) => t.key === tab) ?? QUICK_TABS[0],
     [tab],
   );
-
-  const total = useMemo(() => {
-    if (nominal === null) return 0;
-    return active.unit === "diamond" ? nominal * 300 : nominal * 1000 + 1500;
-  }, [active.unit, nominal]);
 
   const changeTab = (key: TabKey) => {
     setTab(key);
@@ -104,7 +98,7 @@ export function QuickTopup() {
                     : "border-white/10 hover:border-lime/50"
                 }`}
               >
-                {active.unit === "diamond" ? `${value} 💎` : `${value}rb`}
+                {value >= 1000 ? `${value / 1000}jt` : `${value}rb`}
               </button>
             );
           })}
@@ -112,15 +106,12 @@ export function QuickTopup() {
       </AnimatePresence>
 
       <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-5">
-        <div>
-          <p className="text-sm text-mut">Total bayar</p>
-          <p className="hd text-2xl font-bold">{rp(total)}</p>
-        </div>
+        <p className="text-sm text-mut">Harga tampil di langkah berikut.</p>
         <Link
           href={href}
           className="rounded-full bg-lime px-7 py-3 font-bold text-bg transition hover:brightness-95"
         >
-          Bayar
+          Lanjut
         </Link>
       </div>
     </div>

@@ -1,8 +1,8 @@
 {
-  "name": "orraviola",
+  "name": "optimatisteknologi",
   "version": "1.0.0",
   "private": true,
-  "description": "Oraviola — bayar & isi ulang digital",
+  "description": "Optimatisteknologi — bayar & isi ulang digital",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

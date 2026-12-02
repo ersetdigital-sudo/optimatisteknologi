@@ -11,31 +11,25 @@ const SERVICE_CATALOG_KEY: Record<string, string> = {
   ewallet: "ewallet",
   game: "game",
   "token-pln": "pln",
-  "tagihan-pln": "pln",
   bpjs: "bpjs",
-  pdam: "pdam",
-  "internet-tv": "tagihan",
 };
 
 function hydrateCatalog(
   catalog: ProductCatalog,
   dbService: CatalogService | undefined,
 ): ProductCatalog {
-  if (!dbService) return catalog;
+  if (!dbService) return { ...catalog, groups: [] };
 
-  let index = 0;
-  const groups = catalog.groups.map((group) => ({
-    ...group,
-    items: group.items.map((item) => {
-      const dbProduct =
-        dbService.products[index] ??
-        dbService.products.find((product) => product.nama === item.name);
-      index += 1;
-      return dbProduct
-        ? { ...item, price: dbProduct.hargaJual, dbId: dbProduct.id }
-        : item;
-    }),
-  }));
+  const byName = new Map(dbService.products.map((product) => [product.nama, product]));
+  const groups = catalog.groups
+    .map((group) => ({
+      ...group,
+      items: group.items.flatMap((item) => {
+        const dbProduct = byName.get(`${group.name} · ${item.name}`);
+        return dbProduct ? [{ ...item, price: dbProduct.hargaJual, dbId: dbProduct.id }] : [];
+      }),
+    }))
+    .filter((group) => group.items.length > 0);
 
   return { ...catalog, dbServiceId: dbService.dbId, groups };
 }
@@ -73,9 +67,11 @@ export async function getHydratedCatalog(key: string) {
   };
 }
 
-function minPrice(catalog: ProductCatalog | undefined) {
+/** Kartu "Pulsa" dan "Paket Data" berbagi satu katalog, dibedakan dari `operator` grup. */
+function minPrice(catalog: ProductCatalog | undefined, slug: string) {
   if (!catalog) return null;
   const prices = catalog.groups
+    .filter((group) => (slug === "paket-data" ? group.operator : !group.operator))
     .flatMap((group) => group.items.map((item) => item.price))
     .filter((price) => Number.isFinite(price) && price > 0);
   return prices.length ? Math.min(...prices) : null;
@@ -87,7 +83,7 @@ export async function getHydratedServices(): Promise<Service[]> {
 
   return SERVICES.map((service) => {
     const key = SERVICE_CATALOG_KEY[service.slug];
-    const min = key ? minPrice(storefront.catalogs[key]) : null;
+    const min = key ? minPrice(storefront.catalogs[key], service.slug) : null;
     if (min === null) return service;
     return {
       ...service,

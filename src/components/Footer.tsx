@@ -5,7 +5,6 @@ import { SITE } from "@/data/site";
 const FOOTER_LINKS = [
   { label: "Beranda", href: "/" },
   { label: "Layanan", href: "/#layanan" },
-  { label: "Promo", href: "/#promo" },
   { label: "Bantuan", href: "/#faq" },
   { label: "Cek Transaksi", href: "/cek" },
 ];
@@ -14,7 +13,7 @@ export function Footer() {
   return (
     <footer className="border-t border-white/5">
       <div className="mx-auto max-w-6xl px-5 py-16 pb-32 lg:pb-16">
-        <Logo width={230} className="h-auto" />
+        <Logo width={240} />
 
         <div className="mt-8 flex flex-col justify-between gap-4 text-sm text-mut md:flex-row">
           <p>© {new Date().getFullYear()} {SITE.name}. Bayar &amp; isi ulang digital.</p>
@@ -24,6 +23,11 @@ export function Footer() {
                 {link.label}
               </Link>
             ))}
+            {SITE.waNumber ? (
+              <a href={`https://wa.me/${SITE.waNumber}`} className="transition hover:text-white">
+                Hubungi CS
+              </a>
+            ) : null}
           </nav>
         </div>
       </div>

@@ -22,10 +22,10 @@ type PublicOrder = {
 };
 
 const STATUS: Record<PublicStatus, { label: string; color: string }> = {
-  sukses: { label: "Berhasil", color: "#D6FF63" },
-  diproses: { label: "Sedang diproses", color: "#5BE3B0" },
-  menunggu: { label: "Menunggu pembayaran", color: "#FFD25C" },
-  gagal: { label: "Dibatalkan", color: "#FF8A8A" },
+  sukses: { label: "Berhasil", color: "#F0EDE5" },
+  diproses: { label: "Sedang diproses", color: "#9FE0D0" },
+  menunggu: { label: "Menunggu pembayaran", color: "#FFD98A" },
+  gagal: { label: "Dibatalkan", color: "#FFB4A8" },
 };
 
 export function TransactionChecker() {
@@ -44,10 +44,10 @@ export function TransactionChecker() {
       setNotFound(false);
       return;
     }
-    if (!/^OVL-[A-Z0-9-]{4,}$/i.test(id)) {
+    if (!/^OPT-[A-Z0-9]{6}$/.test(id)) {
       setOrder(null);
       setNotFound(false);
-      setError("Format nomor pesanan belum tepat. Contoh: OVL-YYMMDD-XXXXXX.");
+      setError("Format nomor pesanan belum tepat. Contoh: OPT-AB12CD.");
       return;
     }
 
@@ -97,7 +97,7 @@ export function TransactionChecker() {
       <p className="text-xs tracking-[0.2em] text-mint uppercase">Lacak pesanan</p>
       <h1 className="hd mt-2 text-4xl font-extrabold md:text-5xl">Cek Transaksi</h1>
       <p className="mt-3 text-mut">
-        Masukkan nomor pesanan (contoh: OVL-YYMMDD-XXXXXX) untuk melihat status pembayaran dan
+        Masukkan nomor pesanan (contoh: OPT-AB12CD) untuk melihat status pembayaran dan
         pengiriman produk.
       </p>
 
@@ -116,7 +116,7 @@ export function TransactionChecker() {
           }}
           autoComplete="off"
           aria-label="Nomor pesanan"
-          placeholder="OVL-YYMMDD-XXXXXX"
+          placeholder="OPT-XXXXXX"
           className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-lg tracking-wide uppercase outline-none transition focus:border-lime"
         />
         <button

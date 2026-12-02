@@ -11,8 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/ewallet", priority: 0.9, freq: "weekly" },
     { path: "/game", priority: 0.9, freq: "weekly" },
     { path: "/bpjs", priority: 0.9, freq: "weekly" },
-    { path: "/pdam", priority: 0.9, freq: "weekly" },
-    { path: "/tagihan", priority: 0.8, freq: "weekly" },
     { path: "/cek", priority: 0.6, freq: "monthly" },
   ];
 

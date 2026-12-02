@@ -28,13 +28,14 @@ type ProductViewProps = {
   initialNominal?: string;
 };
 
+/** Nominal dari beranda dalam ribuan: 20 -> "… 20rb", 1000 -> "… 1jt". */
 function findByNominal(catalog: ProductCatalog, nominal: string): Selection | null {
   const n = Number(nominal);
   if (!Number.isFinite(n)) return null;
 
-  const candidates = [n * 1000 + 1500, n * 300, n * 1000, n];
+  const suffix = n >= 1000 ? ` ${n / 1000}jt` : ` ${n}rb`;
   for (let g = 0; g < catalog.groups.length; g++) {
-    const index = catalog.groups[g].items.findIndex((item) => candidates.includes(item.price));
+    const index = catalog.groups[g].items.findIndex((item) => item.name.endsWith(suffix));
     if (index >= 0) return { group: g, item: index };
   }
   return null;
@@ -110,10 +111,14 @@ export function ProductView({
     [catalog.detectOperator, number],
   );
 
-  const selectedItem: ProductItem | null = useMemo(() => {
-    if (!selected) return null;
-    return catalog.groups[selected.group]?.items[selected.item] ?? null;
-  }, [catalog.groups, selected]);
+  // Paket operator lain tidak boleh ikut terbayar setelah nomornya diganti.
+  const fitsOperator = (groupOperator?: string) => !groupOperator || groupOperator === operator?.name;
+
+  const selectedGroup = selected ? catalog.groups[selected.group] : undefined;
+  const selectedItem: ProductItem | null =
+    selected && selectedGroup && fitsOperator(selectedGroup.operator)
+      ? (selectedGroup.items[selected.item] ?? null)
+      : null;
 
   const switchGroup = (index: number) => {
     setActiveGroup(index);
@@ -179,7 +184,7 @@ export function ProductView({
     <>
       <main className="mx-auto grid max-w-6xl items-start gap-x-8 gap-y-6 px-5 py-10 pb-28 lg:grid-cols-[380px_1fr] lg:grid-rows-[auto_1fr] lg:pb-10">
         <div className="space-y-4">
-          <div className="card bg-gradient-to-br from-[#16362B] to-panel p-5 sm:p-6">
+          <div className="card bg-gradient-to-br from-[#0d5a54] to-panel p-5 sm:p-6">
             <p className="text-xs tracking-[0.2em] text-mint uppercase">Layanan</p>
             <h1 className="mt-2 text-2xl font-extrabold sm:text-3xl">{catalog.title}</h1>
             <p className="mt-2 text-xs text-mut sm:mt-3 sm:text-sm">{catalog.desc}</p>
@@ -299,7 +304,7 @@ export function ProductView({
                       title={op.name}
                       className={`relative flex h-[46px] items-center justify-center rounded-xl border-2 bg-white px-2 transition ${
                         isActive
-                          ? "border-lime opacity-100 shadow-[0_0_0_3px_rgba(214,255,99,0.25)]"
+                          ? "border-lime opacity-100 shadow-[0_0_0_3px_rgba(240,237,229,0.3)]"
                           : "border-transparent opacity-35 grayscale"
                       }`}
                     >
@@ -365,8 +370,15 @@ export function ProductView({
               transition={{ duration: 0.22, ease: "easeOut" }}
               className="grid gap-8"
             >
+              {catalog.groups.length === 0 ? (
+                <p className="card p-5 text-sm text-mut">Layanan ini belum tersedia. Coba lagi nanti ya.</p>
+              ) : null}
+              {catalog.detectOperator && !operator && catalog.groups.some((group) => group.operator) ? (
+                <p className="card p-4 text-sm text-mut">Isi nomor HP dulu untuk melihat paket data operatormu.</p>
+              ) : null}
               {catalog.groups.map((group, groupIndex) => {
                 if (catalog.tabs && groupIndex !== activeGroup) return null;
+                if (!fitsOperator(group.operator)) return null;
 
                 return (
                   <section key={group.name}>
@@ -387,7 +399,7 @@ export function ProductView({
                             aria-pressed={isSelected}
                             className={`flex flex-col rounded-2xl border p-3 text-left transition ${
                               isSelected
-                                ? "border-lime bg-lime/10 shadow-[0_0_0_3px_rgba(214,255,99,0.14)]"
+                                ? "border-lime bg-lime/10 shadow-[0_0_0_3px_rgba(240,237,229,0.18)]"
                                 : "border-white/10 bg-panel hover:border-lime/50 hover:bg-white/5"
                             }`}
                           >

@@ -18,14 +18,3 @@ export function formatDateTime(timestamp: number): string {
     minute: "2-digit",
   });
 }
-
-/** Nomor virtual account bank (dummy, 16 digit) */
-export function createVaNumber(prefix: string, target: string): string {
-  const digits = target.replace(/\D/g, "").padStart(11, "0");
-  return (prefix + digits).slice(0, 16);
-}
-
-/** Format nomor VA dengan spasi per 4 digit */
-export function formatVaNumber(value: string): string {
-  return value.replace(/(.{4})/g, "$1 ").trim();
-}

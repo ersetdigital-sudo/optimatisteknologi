@@ -5,12 +5,12 @@ import { TransactionChecker } from "@/components/cek/TransactionChecker";
 export const metadata: Metadata = {
   title: "Cek Transaksi",
   description:
-    "Lacak status pembayaran dan pengiriman produk Oraviola memakai nomor pesanan secara real-time.",
+    "Lacak status pembayaran dan pengiriman produk Optimatisteknologi memakai nomor pesanan.",
   alternates: { canonical: "/cek" },
   openGraph: {
-    title: "Cek Transaksi | Oraviola",
+    title: "Cek Transaksi | Optimatisteknologi",
     description:
-      "Lacak status pembayaran dan pengiriman produk Oraviola memakai nomor pesanan.",
+      "Lacak status pembayaran dan pengiriman produk Optimatisteknologi memakai nomor pesanan.",
     url: "/cek",
   },
 };

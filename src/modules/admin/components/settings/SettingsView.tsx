@@ -90,7 +90,7 @@ export function SettingsView({
     const draft: SettingsDraft = {
       nama: nama.trim(),
       tagline: tagline.trim(),
-      warna_utama: brand.warna_utama ?? "#3B4FD8",
+      warna_utama: brand.warna_utama ?? "#004643",
       wa_cs: wa,
       batas_bayar_menit: batas,
       maks_order_pending: maks,

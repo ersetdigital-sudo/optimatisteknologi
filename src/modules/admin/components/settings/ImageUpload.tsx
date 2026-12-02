@@ -5,6 +5,23 @@ import { Loader2, Upload } from "../../icons";
 import { ALLOWED_IMAGE_TYPES, MAX_IMAGE_BYTES } from "../../constants";
 import { useToast } from "../providers/ToastProvider";
 
+/** PNG/JPG kecil dipakai apa adanya; selain itu digambar ulang (maks 1600px) supaya lolos batas server. */
+async function shrink(file: File): Promise<File> {
+  if (ALLOWED_IMAGE_TYPES.includes(file.type) && file.size <= MAX_IMAGE_BYTES) return file;
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  const context = canvas.getContext("2d")!;
+  context.fillStyle = "#fff"; // JPG tidak punya transparansi
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, "image/jpeg", 0.9));
+  if (!blob) throw new Error("gagal memproses gambar");
+  return new File([blob], "gambar.jpg", { type: "image/jpeg" });
+}
+
 export function ImageUpload({
   kind,
   label,
@@ -24,10 +41,13 @@ export function ImageUpload({
   const toast = useToast();
   const [uploading, setUploading] = useState(false);
 
-  async function handleFile(file: File | null) {
-    if (!file) return;
-    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
-      toast.error("Format gambar harus PNG atau JPG.");
+  async function handleFile(picked: File | null) {
+    if (!picked) return;
+    let file: File;
+    try {
+      file = await shrink(picked);
+    } catch {
+      toast.error("Gambar tidak bisa dibaca. Coba foto lain atau screenshot.");
       return;
     }
     if (file.size > MAX_IMAGE_BYTES) {
@@ -65,7 +85,7 @@ export function ImageUpload({
       <input
         ref={inputRef}
         type="file"
-        accept="image/png,image/jpeg"
+        accept="image/*"
         hidden
         onChange={(event) => handleFile(event.target.files?.[0] ?? null)}
       />

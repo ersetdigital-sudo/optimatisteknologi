@@ -17,7 +17,7 @@ export function LoginScreen({
   brand: PublicBrand;
   initialError?: string;
 }) {
-  const brandColor = brand.warna_utama || "#3B4FD8";
+  const brandColor = brand.warna_utama || "#004643";
   return (
     <div
       className="adm-login-screen"

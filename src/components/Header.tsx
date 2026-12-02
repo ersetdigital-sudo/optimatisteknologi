@@ -32,8 +32,8 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <Link href="/" className="shrink-0" aria-label="Oraviola beranda">
-          <Logo width={150} priority className="h-auto" />
+        <Link href="/" className="shrink-0" aria-label="Optimatisteknologi beranda">
+          <Logo width={180} />
         </Link>
 
         <nav className="hidden items-center gap-8 text-sm text-mut md:flex" aria-label="Navigasi utama">

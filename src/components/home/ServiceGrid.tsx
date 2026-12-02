@@ -27,11 +27,11 @@ export function ServiceGrid({ services }: { services: Service[] }) {
     <section id="layanan" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-24">
       <Reveal>
         <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <h2 className="max-w-lg text-4xl font-bold md:text-5xl">
-            Satu dompet untuk semua kebutuhan digital.
+          <h2 className="max-w-xl text-4xl font-bold md:text-5xl">
+            Semua kebutuhan digital, satu halaman.
           </h2>
           <p className="max-w-sm text-mut">
-            Tiga kelompok layanan, ratusan produk, semua dengan harga yang sama transparannya.
+            Pilih layanan, harga tiap nominal langsung terlihat sebelum bayar.
           </p>
         </div>
       </Reveal>

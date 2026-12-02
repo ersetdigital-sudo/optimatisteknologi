@@ -61,6 +61,8 @@ export interface ProductGroup {
   name: string;
   note?: string;
   items: ProductItem[];
+  /** grup hanya tampil bila nomor terdeteksi operator ini (paket data) */
+  operator?: string;
   /** field form khusus untuk group ini; menimpa `catalog.fields` */
   fields?: ProductField[];
   /** label yang dipakai di ringkasan & modal, mis. "Kode voucher" */

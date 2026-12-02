@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: catalog.desc,
   alternates: { canonical: "/pln" },
   openGraph: {
-    title: `${catalog.title} | Oraviola`,
+    title: `${catalog.title} | Optimatisteknologi`,
     description: catalog.desc,
     url: "/pln",
   },

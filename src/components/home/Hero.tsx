@@ -1,32 +1,28 @@
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
-import { ACTIVE_BILLS, STATS } from "@/data/site";
+import type { Service } from "@/types";
 
-export function Hero() {
+const HIGHLIGHT = ["pulsa", "paket-data", "token-pln", "ewallet", "game"];
+
+export function Hero({ services }: { services: Service[] }) {
   return (
     <section className="glow relative overflow-hidden">
       <div className="grid-bg absolute inset-0" aria-hidden="true" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pt-20 pb-24 lg:grid-cols-2">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pt-16 pb-24 lg:grid-cols-2">
         <div>
           <Reveal>
-            <p className="mb-5 text-sm text-mint">
-              <span className="mr-1">●</span> Sistem online 24 jam · rata-rata 3 detik
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.05}>
-            <h1 className="text-5xl leading-[1.02] font-extrabold md:text-7xl">
-              Semua tagihan,
+            <h1 className="text-4xl leading-[1.08] font-extrabold sm:text-5xl">
+              Isi ulang apa saja,
               <br />
-              <span className="text-lime">satu tarikan napas.</span>
+              <span className="text-mint">dari satu tempat.</span>
             </h1>
           </Reveal>
 
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-md text-lg text-mut">
-              Pulsa, paket data, token PLN, e-wallet, top up game, sampai BPJS &amp; PDAM. Harga
-              jujur, tanpa daftar, langsung masuk.
+              Pulsa, paket data, token PLN, e-wallet, top up game, dan iuran BPJS. Tanpa daftar akun,
+              bayar pakai QRIS.
             </p>
           </Reveal>
 
@@ -40,65 +36,29 @@ export function Hero() {
               </Link>
               <Link
                 href="/#layanan"
-                className="rounded-full border border-white/15 px-7 py-4 font-bold transition hover:border-white/40"
+                className="rounded-full border border-white/25 px-7 py-4 font-bold transition hover:border-white/60"
               >
                 Lihat layanan
               </Link>
             </div>
           </Reveal>
-
-          <Reveal delay={0.2}>
-            <dl className="mt-12 flex gap-10">
-              {STATS.map((stat) => (
-                <div key={stat.label}>
-                  <dt className="sr-only">{stat.label}</dt>
-                  <dd className="hd text-3xl font-bold">{stat.value}</dd>
-                  <dd className="text-sm text-mut">{stat.label}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
         </div>
 
         <Reveal delay={0.15} y={40}>
-          <div className="relative">
-            <div className="card mx-auto max-w-sm p-6 shadow-2xl shadow-black/50">
-              <div className="flex items-center justify-between gap-3 text-sm">
-                <span className="text-mut">Tagihan bulan ini</span>
-                <span className="rounded-full bg-mint/12 px-2.5 py-1 text-xs font-bold text-mint">
-                  {ACTIVE_BILLS.length} menunggu
-                </span>
-              </div>
-              <p className="hd mt-2 text-4xl font-bold">
-                Rp{ACTIVE_BILLS.reduce((sum, bill) => sum + bill.amount, 0).toLocaleString("id-ID")}
-              </p>
-
-              <ul className="mt-6 space-y-3">
-                {ACTIVE_BILLS.map((bill) => (
-                  <li key={bill.name} className="flex items-center justify-between gap-3 rounded-xl bg-white/5 p-3">
-                    <div className="min-w-0">
-                      <p className="truncate font-medium">{bill.name}</p>
-                      <p className="text-xs text-mut">{bill.meta}</p>
-                    </div>
-                    <div className="shrink-0 text-right">
-                      <p className="font-bold">Rp{bill.amount.toLocaleString("id-ID")}</p>
-                      <p className="text-xs text-mint">Belum dibayar</p>
-                    </div>
+          <div className="mx-auto max-w-sm rounded-card bg-lime p-6 text-bg shadow-2xl shadow-black/40">
+            <p className="text-sm font-bold">Daftar harga singkat</p>
+            <ul className="mt-4 divide-y divide-bg/15">
+              {services
+                .filter((service) => HIGHLIGHT.includes(service.slug))
+                .map((service) => (
+                  <li key={service.slug}>
+                    <Link href={service.href} className="flex items-center justify-between gap-3 py-3">
+                      <span className="font-extrabold">{service.name}</span>
+                      <span className="text-right text-sm">{service.description} →</span>
+                    </Link>
                   </li>
                 ))}
-              </ul>
-
-              <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
-                <span className="text-sm text-mut">Total tagihan</span>
-                <span className="hd text-xl font-bold text-lime">
-                  Rp{ACTIVE_BILLS.reduce((sum, bill) => sum + bill.amount, 0).toLocaleString("id-ID")}
-                </span>
-              </div>
-            </div>
-
-            <div className="card absolute -bottom-6 -left-2 px-4 py-3 text-sm md:left-6">
-              <span className="text-mint">Cashback</span> +Rp10.000
-            </div>
+            </ul>
           </div>
         </Reveal>
       </div>

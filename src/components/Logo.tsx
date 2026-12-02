@@ -1,26 +1,26 @@
-import Image from "next/image";
+import { SITE } from "@/data/site";
 
 type LogoProps = {
-  /** lebar render dalam px */
+  /** lebar kira-kira dalam px */
   width?: number;
   className?: string;
-  priority?: boolean;
 };
 
-/**
- * Logo Oraviola (wordmark transparan, rasio 1212x282).
- * Diletakkan di src/app/fonts & public/images oleh build pipeline.
- */
-export function Logo({ width = 160, className, priority = false }: LogoProps) {
+/** Monogram + wordmark digambar dengan teks, tidak butuh file gambar. */
+export function Logo({ width = 180, className = "" }: LogoProps) {
   return (
-    <Image
-      src="/images/orraviola-logo.png"
-      alt="Oraviola"
-      width={1212}
-      height={282}
-      priority={priority}
-      className={className}
-      style={{ width, height: "auto" }}
-    />
+    <span
+      className={`inline-flex items-center gap-[0.5em] leading-none font-extrabold tracking-tight text-txt ${className}`}
+      style={{ fontSize: width / 12 }}
+      role="img"
+      aria-label={SITE.name}
+    >
+      <span className="flex h-[2em] w-[2em] items-center justify-center rounded-[0.6em] bg-lime text-[1em] text-bg">
+        O
+      </span>
+      <span aria-hidden="true">
+        Optimatis<span className="text-mint">teknologi</span>
+      </span>
+    </span>
   );
 }

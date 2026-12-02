@@ -1751,7 +1751,7 @@ body:has(.admin-root) .scroll-progress {
   color: #7a9a95;
 }
 
-/* ============ tema Oraviola ============ */
+/* ============ tema Optimatisteknologi ============ */
 
 html:has(.admin-root),
 body:has(.admin-root) {
@@ -1759,28 +1759,33 @@ body:has(.admin-root) {
 }
 
 body:has(.admin-root) {
-  background: #f4faf3;
-  color: #0b2a20;
+  background: #f0ede5;
+  color: #06302e;
   padding-bottom: 0 !important;
 }
 
 .admin-root {
-  --adm-ink: #0b2a20;
-  --adm-ink2: #1d4a3a;
-  --adm-muted: #5d7a6e;
-  --adm-line: #d9ead9;
-  --adm-soft: #eff8ee;
-  --adm-bg: #f4faf3;
-  --adm-brand: #2f7d4f;
+  --adm-ink: #06302e;
+  --adm-ink2: #0b4b47;
+  --adm-muted: #4d6e6a;
+  --adm-line: #dbd6c8;
+  --adm-soft: #f7f5f0;
+  --adm-bg: #f0ede5;
+  --adm-brand: #004643;
   --adm-green: #16835e;
-  --adm-red: #c2415b;
+  --adm-red: #b4325a;
 }
 
 .admin-root .adm-login-left {
-  background: #07130f;
+  background: #004643;
 }
 
 .admin-root .adm-side-brand span,
 .admin-root .adm-nav-label {
-  color: #7f9a8b;
+  color: #7fa39e;
+}
+
+.admin-root .adm-login-left .adm-brandmark {
+  background-color: #f0ede5 !important;
+  color: #004643;
 }

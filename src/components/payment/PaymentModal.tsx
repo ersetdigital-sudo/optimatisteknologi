@@ -5,10 +5,10 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { BrandImage } from "@/components/BrandImage";
-import { QRIS_IMAGE } from "@/data/payments";
+import { SITE } from "@/data/site";
 import { checkVoucher, createOrder, getPayment } from "@/lib/db/client";
 import { toPublicError } from "@/lib/db/errors";
-import { createVaNumber, formatVaNumber, rp } from "@/lib/format";
+import { rp } from "@/lib/format";
 
 type Step = "method" | "instruction" | "diproses" | "success";
 
@@ -119,7 +119,6 @@ export function PaymentModal({
   const [orderTotal, setOrderTotal] = useState(0);
   const [expiresAt, setExpiresAt] = useState(0);
   const [sn, setSn] = useState<string | null>(null);
-  const [copied, setCopied] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
   const [expired, setExpired] = useState(false);
   const [creatingId, setCreatingId] = useState<string | null>(null);
@@ -156,7 +155,6 @@ export function PaymentModal({
       setOrderTotal(0);
       setExpiresAt(0);
       setSn(null);
-      setCopied(null);
       setChecking(false);
       setExpired(false);
       setCreatingId(null);
@@ -198,18 +196,6 @@ export function PaymentModal({
     }, 3000);
     return () => window.clearInterval(timer);
   }, [step, invoice]);
-
-  const vaNumber = method?.type === "va" ? formatVaNumber(createVaNumber("8000", target)) : "";
-
-  const copy = async (value: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(value);
-      window.setTimeout(() => setCopied(null), 2000);
-    } catch {
-      setCopied(null);
-    }
-  };
 
   async function applyPromo() {
     const code = promoInput.trim().toUpperCase();
@@ -356,7 +342,7 @@ export function PaymentModal({
                           }}
                           autoComplete="off"
                           aria-label="Kode promo"
-                          placeholder="Contoh: ORAVIOLA10"
+                          placeholder="Masukkan kode"
                           className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm uppercase outline-none transition focus:border-lime"
                         />
                         <button
@@ -370,11 +356,7 @@ export function PaymentModal({
                       </div>
                       {promoError ? (
                         <p className="mt-2 text-[11px] text-danger">{promoError}</p>
-                      ) : (
-                        <p className="mt-2 text-[11px] text-mut">
-                          ORAVIOLA10 berlaku untuk token PLN (maks. Rp10.000).
-                        </p>
-                      )}
+                      ) : null}
                     </>
                   )}
                 </div>
@@ -403,7 +385,7 @@ export function PaymentModal({
                                   ? "Membuat pesanan…"
                                   : item.type === "qr"
                                     ? "Scan pakai semua e-wallet & m-banking"
-                                    : "Bayar lewat kanal resmi"}
+                                    : "Cek ketersediaan"}
                               </span>
                             </span>
                             <span className="shrink-0 text-xs whitespace-nowrap text-mut">
@@ -447,12 +429,12 @@ export function PaymentModal({
                   <b className="hd text-2xl text-lime">{rp(displayTotal)}</b>
                 </div>
 
-                {method.type === "qr" && (
+                {method.type === "qr" && qrisImageUrl ? (
                   <div className="text-center">
                     <div className="inline-block overflow-hidden rounded-2xl bg-white p-2">
                       <Image
-                        src={qrisImageUrl || QRIS_IMAGE}
-                        alt="Kode QRIS untuk pembayaran Oraviola"
+                        src={qrisImageUrl}
+                        alt={`Kode QRIS untuk pembayaran ${SITE.name}`}
                         width={1135}
                         height={1600}
                         priority
@@ -464,46 +446,11 @@ export function PaymentModal({
                       Scan pakai DANA, OVO, GoPay, ShopeePay, atau m-banking apa pun.
                     </p>
                   </div>
-                )}
-
-                {method.type === "va" && (
-                  <div>
-                    <p className="text-xs text-mut">Nomor Virtual Account</p>
-                    <div className="mt-1.5 flex items-center justify-between gap-3 rounded-2xl bg-white/6 px-3.5 py-3.5">
-                      <b className="hd text-xl tracking-[0.04em]">{vaNumber}</b>
-                      <button
-                        type="button"
-                        onClick={() => void copy(vaNumber.replace(/\s/g, ""))}
-                        className="shrink-0 cursor-pointer text-xs font-bold text-lime"
-                      >
-                        {copied === vaNumber.replace(/\s/g, "") ? "Tersalin ✓" : "Salin"}
-                      </button>
-                    </div>
-                    <ol className="mt-3.5 grid list-decimal gap-1 pl-5 text-xs text-mut">
-                      <li>Buka m-banking / ATM {method.name.split(" ")[0]}</li>
-                      <li>Pilih Transfer → Virtual Account</li>
-                      <li>Masukkan nomor di atas, cek nominal, lalu bayar</li>
-                    </ol>
-                  </div>
-                )}
-
-                {method.type === "ewallet" && (
-                  <div>
-                    <p className="text-sm text-mut">
-                      Kamu akan diarahkan ke aplikasi <b className="text-txt">{method.name}</b> untuk
-                      menyelesaikan pembayaran.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={(event) => {
-                        const button = event.currentTarget;
-                        button.textContent = `Menunggu pembayaran di ${method.name}…`;
-                      }}
-                      className="mt-3.5 w-full cursor-pointer rounded-full border border-mint py-3 font-extrabold text-mint transition hover:bg-mint/10"
-                    >
-                      Buka aplikasi {method.name}
-                    </button>
-                  </div>
+                ) : (
+                  <p className="rounded-2xl border border-amber/30 bg-amber/10 px-3.5 py-3 text-sm text-amber">
+                    {method.name} belum tersedia. Jangan transfer ke mana pun, hubungi CS kami dengan nomor
+                    pesanan di atas.
+                  </p>
                 )}
 
                 <div className="mt-4 grid gap-1 text-xs text-mut">
@@ -538,7 +485,7 @@ export function PaymentModal({
                 <button
                   type="button"
                   onClick={checkStatus}
-                  disabled={checking || expired}
+                  disabled={checking || expired || !(method.type === "qr" && qrisImageUrl)}
                   className="mt-4 w-full cursor-pointer rounded-full bg-lime py-3.5 font-extrabold text-bg transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {checking ? "Memverifikasi…" : "Saya sudah bayar"}
@@ -560,8 +507,8 @@ export function PaymentModal({
                   </div>
                   <h3 className="hd mt-4 text-2xl font-extrabold">Terima kasih!</h3>
                   <p className="mt-1 text-sm text-mut">
-                    Konfirmasi pembayaranmu sudah kami terima. Admin sedang memeriksa pembayaran
-                    sebelum pesanan diproses.
+                    Admin akan mencocokkan pembayaranmu sebelum pesanan diproses. Simpan nomor
+                    pesanan di bawah ini.
                   </p>
                 </div>
 

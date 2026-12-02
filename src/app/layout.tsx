@@ -1,56 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { SITE } from "@/data/site";
 
-const dmSans = localFont({
-  src: [
-    { path: "./fonts/dmsans-regular.ttf", weight: "400", style: "normal" },
-    { path: "./fonts/dmsans-medium.ttf", weight: "500", style: "normal" },
-    { path: "./fonts/dmsans-bold.ttf", weight: "700", style: "normal" },
-  ],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const bricolage = localFont({
-  src: [
-    {
-      path: "./fonts/bricolagegrotesque-opsz-wdth-wght--regular.ttf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "./fonts/bricolagegrotesque-opsz-wdth-wght--medium.ttf",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "./fonts/bricolagegrotesque-opsz-wdth-wght--semibold.ttf",
-      weight: "600",
-      style: "normal",
-    },
-    {
-      path: "./fonts/bricolagegrotesque-opsz-wdth-wght--bold.ttf",
-      weight: "700",
-      style: "normal",
-    },
-    {
-      path: "./fonts/bricolagegrotesque-opsz-wdth-wght--extrabold.ttf",
-      weight: "800",
-      style: "normal",
-    },
-  ],
-  variable: "--font-bricolage",
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} — Bayar & Isi Ulang Digital, Tenang dan Cepat`,
+    default: `${SITE.name} — ${SITE.tagline}`,
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
@@ -61,7 +26,6 @@ export const metadata: Metadata = {
     "token PLN",
     "top up game",
     "bayar BPJS",
-    "bayar PDAM",
     "paket data",
     "pembayaran digital",
   ],
@@ -73,12 +37,12 @@ export const metadata: Metadata = {
     locale: SITE.locale,
     url: SITE.url,
     siteName: SITE.name,
-    title: `${SITE.name} — Bayar & Isi Ulang Digital, Tenang dan Cepat`,
+    title: `${SITE.name} — ${SITE.tagline}`,
     description: SITE.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name} — Bayar & Isi Ulang Digital`,
+    title: `${SITE.name} — ${SITE.tagline}`,
     description: SITE.description,
   },
   robots: {
@@ -89,7 +53,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07130F",
+  themeColor: "#004643",
   colorScheme: "dark",
 };
 
@@ -98,7 +62,7 @@ const organizationLd = {
   "@type": "Organization",
   name: SITE.name,
   url: SITE.url,
-  logo: `${SITE.url}/images/orraviola-logo.png`,
+  logo: `${SITE.url}/icon.svg`,
   description: SITE.description,
   areaServed: "ID",
   contactPoint: {
@@ -127,7 +91,7 @@ const websiteLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" data-scroll-behavior="smooth" className={`${dmSans.variable} ${bricolage.variable}`}>
+    <html lang="id" data-scroll-behavior="smooth" className={poppins.variable}>
       <body className="min-h-screen bg-bg text-txt antialiased">
         <a
           href="#main"
