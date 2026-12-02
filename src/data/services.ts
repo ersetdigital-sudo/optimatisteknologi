@@ -16,7 +16,6 @@ export const SERVICES: Service[] = [
     category: "isi",
     accent: "#F0EDE5",
     icon: "phone",
-    badge: "LARIS",
   },
   {
     slug: "paket-data",
@@ -26,7 +25,6 @@ export const SERVICES: Service[] = [
     category: "isi",
     accent: "#9FE0D0",
     icon: "wifi",
-    badge: "LARIS",
   },
   {
     slug: "ewallet",
@@ -45,7 +43,6 @@ export const SERVICES: Service[] = [
     category: "isi",
     accent: "#F2C4D4",
     icon: "gamepad",
-    badge: "LARIS",
   },
   {
     slug: "token-pln",
@@ -55,7 +52,6 @@ export const SERVICES: Service[] = [
     category: "listrik",
     accent: "#FFD98A",
     icon: "bolt",
-    badge: "LARIS",
   },
   {
     slug: "bpjs",

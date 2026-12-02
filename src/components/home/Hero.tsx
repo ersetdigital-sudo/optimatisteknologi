@@ -45,7 +45,7 @@ export function Hero({ services }: { services: Service[] }) {
         </div>
 
         <Reveal delay={0.15} y={40}>
-          <div className="mx-auto max-w-sm rounded-card bg-lime p-6 text-bg shadow-2xl shadow-black/40">
+          <div className="mx-auto max-w-sm rounded-card bg-lime p-5 text-bg sm:p-6 shadow-2xl shadow-black/40">
             <p className="text-sm font-bold">Daftar harga singkat</p>
             <ul className="mt-4 divide-y divide-bg/15">
               {services
@@ -53,8 +53,8 @@ export function Hero({ services }: { services: Service[] }) {
                 .map((service) => (
                   <li key={service.slug}>
                     <Link href={service.href} className="flex items-center justify-between gap-3 py-3">
-                      <span className="font-extrabold">{service.name}</span>
-                      <span className="text-right text-sm">{service.description} →</span>
+                      <span className="shrink-0 font-extrabold">{service.name}</span>
+                      <span className="text-right text-xs sm:text-sm">{service.description} →</span>
                     </Link>
                   </li>
                 ))}
