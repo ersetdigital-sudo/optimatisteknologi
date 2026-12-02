@@ -635,13 +635,9 @@ function Row({ label, value, accent }: { label: string; value: string; accent?: 
 function MethodBadge({ method }: { method: CheckoutMethod }) {
   return (
     <span className="relative flex h-11 w-[68px] shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-white px-2">
-      {method.type === "qr" ? (
-        <span className="font-sans text-[15px] font-black tracking-[0.02em] text-black">
-          QR<span className="text-[#E2231A]">IS</span>
-        </span>
-      ) : METHOD_LOGOS[method.name] ? (
+      {method.type === "qr" || METHOD_LOGOS[method.name] ? (
         <BrandImage
-          src={METHOD_LOGOS[method.name]}
+          src={method.type === "qr" ? "/images/payments/qris.svg" : METHOD_LOGOS[method.name]}
           alt={method.name}
           sizes="60px"
           className="object-contain"
