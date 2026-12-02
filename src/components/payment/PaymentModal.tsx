@@ -302,7 +302,7 @@ export function PaymentModal({
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
             onClick={(event) => event.stopPropagation()}
-            className="max-h-[92vh] w-full max-w-[440px] overflow-y-auto rounded-3xl border border-lime/25 bg-panel p-5 text-txt"
+            className="max-h-[92vh] w-full max-w-[440px] overflow-y-auto rounded-2xl border-2 border-txt bg-panel p-5 text-txt shadow-hard"
           >
             {step === "method" && (
               <>

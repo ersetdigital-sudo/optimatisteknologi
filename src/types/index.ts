@@ -1,18 +1,3 @@
-export type ServiceCategory = "isi" | "listrik" | "tagihan";
-
-export interface Service {
-  /** id|url slug */
-  slug: string;
-  name: string;
-  description: string;
-  href: string;
-  category: ServiceCategory;
-  /** nama ikon dari components/icons */
-  icon: IconName;
-  /** label kecil di atas deskripsi, mis. "LARIS" */
-  badge?: string;
-}
-
 export type IconName =
   | "phone"
   | "wifi"

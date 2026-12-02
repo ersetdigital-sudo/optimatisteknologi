@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { BrandImage } from "@/components/BrandImage";
 import { Icon } from "@/components/Icons";
 import { PaymentModal } from "@/components/payment/PaymentModal";
-import { accentStyle } from "@/data/accents";
+import { HEADER_TONE } from "@/data/accents";
 import { OPERATORS, detectOperator } from "@/data/operators";
 import { rp } from "@/lib/format";
 import { itemLabel } from "@/lib/item-label";
@@ -222,7 +222,7 @@ export function ProductView({
     "w-full rounded-xl border border-txt/15 bg-panel px-4 py-3 text-lg outline-none transition focus:border-(--accent) focus:ring-4 focus:ring-(--accent)/15";
 
   return (
-    <div style={accentStyle(catalog.key)}>
+    <div style={{ "--accent": "#111111" } as React.CSSProperties}>
       <main className="mx-auto max-w-6xl px-5 py-6 pb-28 lg:pb-12">
         <nav aria-label="Breadcrumb" className="text-sm text-mut">
           <Link href="/" className="hover:text-(--accent)">
@@ -234,13 +234,13 @@ export function ProductView({
           <span className="text-txt">{catalog.title}</span>
         </nav>
 
-        <header className="mt-3 flex items-center gap-4 rounded-card bg-[linear-gradient(120deg,#0b2a5b,var(--accent))] p-4 text-white sm:p-5">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15 sm:h-14 sm:w-14">
+        <header className={`mt-3 flex items-center gap-4 rounded-card border-2 border-txt p-4 shadow-hard sm:p-5 ${HEADER_TONE[catalog.key] ?? "bg-panel"}`}>
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-txt bg-panel text-txt sm:h-14 sm:w-14">
             <Icon name={ICONS[catalog.key] ?? "phone"} />
           </span>
           <div className="min-w-0">
-            <h1 className="text-xl leading-tight font-bold sm:text-2xl">{catalog.title}</h1>
-            <p className="mt-1 text-xs text-white/85 sm:text-sm">{catalog.desc}</p>
+            <h1 className="text-xl leading-tight font-extrabold sm:text-2xl">{catalog.title}</h1>
+            <p className="mt-1 text-xs opacity-85 sm:text-sm">{catalog.desc}</p>
           </div>
         </header>
 
@@ -401,8 +401,8 @@ export function ProductView({
                           aria-label={`${item.name}, ${rp(item.price)}`}
                           className={`relative flex cursor-pointer flex-col rounded-xl border-2 p-3.5 text-left transition ${
                             isSelected
-                              ? "border-(--accent) bg-(--accent)/8"
-                              : "border-txt/10 bg-panel hover:border-(--accent)/60 hover:shadow-md"
+                              ? "border-txt bg-yellow shadow-hard-sm"
+                              : "border-txt/25 bg-panel hover:border-txt hover:shadow-hard-sm"
                           }`}
                         >
                           {isSelected ? (
@@ -432,7 +432,7 @@ export function ProductView({
           </div>
 
           <aside className="card hidden overflow-hidden lg:sticky lg:top-24 lg:block">
-            <p className="bg-(--accent)/10 px-5 py-4 font-semibold text-(--accent)">Detail pesanan</p>
+            <p className="border-b-2 border-txt bg-yellow px-5 py-4 font-extrabold">Detail pesanan</p>
             <div className="p-5">
               <dl className="grid gap-3 text-sm">
                 {[
@@ -453,7 +453,7 @@ export function ProductView({
               <button
                 type="button"
                 onClick={openPayment}
-                className="mt-4 w-full cursor-pointer rounded-xl bg-(--accent) py-3.5 font-semibold text-white transition hover:brightness-110"
+                className="btn mt-4 w-full bg-yellow"
               >
                 Bayar sekarang
               </button>
@@ -472,7 +472,7 @@ export function ProductView({
           </p>
         ) : null}
 
-        <div className="border-t border-txt/10 bg-panel px-5 py-3 shadow-[0_-4px_16px_rgba(18,32,31,0.08)]">
+        <div className="border-t-2 border-txt bg-panel px-5 py-3">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="truncate text-xs text-mut">{selectedItem?.name ?? "Belum ada produk dipilih"}</p>
@@ -481,7 +481,7 @@ export function ProductView({
             <button
               type="button"
               onClick={openPayment}
-              className="shrink-0 cursor-pointer rounded-xl bg-(--accent) px-8 py-3 font-semibold text-white transition hover:brightness-110"
+              className="btn shrink-0 bg-yellow px-8"
             >
               Bayar
             </button>
@@ -511,7 +511,7 @@ export function ProductView({
 function StepTitle({ number, children }: { number: number; children: React.ReactNode }) {
   return (
     <p className="flex items-center gap-3 font-semibold">
-      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-(--accent) text-sm text-white">
+      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-txt text-sm text-yellow">
         {number}
       </span>
       {children}

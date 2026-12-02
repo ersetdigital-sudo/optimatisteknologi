@@ -1,77 +1,41 @@
-import type { Service } from "@/types";
-
-export const SERVICES: Service[] = [
-  {
-    slug: "pulsa",
-    name: "Pulsa",
-    description: "Mulai Rp 7.000",
-    href: "/pulsa",
-    category: "isi",
-    icon: "phone",
-  },
-  {
-    slug: "paket-data",
-    name: "Paket Data",
-    description: "Mulai Rp 7.300",
-    href: "/pulsa?jenis=data",
-    category: "isi",
-    icon: "wifi",
-  },
-  {
-    slug: "ewallet",
-    name: "E-Wallet",
-    description: "9 e-wallet · Mulai Rp 11.000",
-    href: "/ewallet",
-    category: "isi",
-    icon: "wallet",
-  },
-  {
-    slug: "game",
-    name: "Top Up Game",
-    description: "12 game · Mulai Rp 1.000",
-    href: "/game",
-    category: "isi",
-    icon: "gamepad",
-  },
-  {
-    slug: "token-pln",
-    name: "Token PLN",
-    description: "Mulai Rp 22.500",
-    href: "/pln",
-    category: "listrik",
-    icon: "bolt",
-  },
-  {
-    slug: "bpjs",
-    name: "BPJS Kesehatan",
-    description: "Iuran mulai Rp 37.500",
-    href: "/bpjs",
-    category: "tagihan",
-    icon: "shield",
-  },
-];
-
 export const STEPS = [
-  { title: "Pilih produk", desc: "Pulsa, token, game, e-wallet, atau BPJS." },
-  { title: "Isi nomor & nominal", desc: "Operator terdeteksi otomatis dari nomor HP." },
-  { title: "Bayar pakai QRIS", desc: "Admin memeriksa pembayaran, lalu pesanan diproses." },
+  {
+    title: "Pilih layanan",
+    desc: "Tentukan kebutuhan Anda: pulsa, paket data, token PLN, e-wallet, game, atau BPJS.",
+  },
+  {
+    title: "Masukkan nomor tujuan",
+    desc: "Isi nomor HP, ID pelanggan, atau ID game, lalu pilih nominal yang diinginkan.",
+  },
+  {
+    title: "Bayar dengan QRIS",
+    desc: "Scan kode QRIS menggunakan m-banking atau e-wallet apa pun. Total harga tampil sebelum bayar.",
+  },
+  {
+    title: "Transaksi berhasil",
+    desc: "Pesanan diproses setelah pembayaran diverifikasi. Simpan nomor pesanan untuk melacak status.",
+  },
 ] as const;
 
 export const FAQS = [
   {
-    q: "Perlu daftar akun?",
-    a: "Tidak. Cukup isi nomor tujuan, pilih nominal, lalu bayar.",
+    q: "Apakah saya perlu membuat akun?",
+    a: "Tidak. Anda bisa langsung bertransaksi tanpa registrasi. Cukup simpan nomor pesanan untuk mengecek status transaksi.",
   },
   {
-    q: "Berapa lama prosesnya?",
-    a: "Admin memeriksa pembayaran dulu sebelum pesanan diproses. Statusnya bisa dipantau di halaman Cek Transaksi.",
+    q: "Metode pembayaran apa saja yang tersedia?",
+    a: "Pembayaran menggunakan QRIS, sehingga bisa dilakukan melalui aplikasi m-banking dan e-wallet yang mendukung QRIS.",
   },
   {
-    q: "Kalau transaksi gagal?",
-    a: "Hubungi CS dan sertakan nomor pesananmu supaya bisa dicek.",
+    q: "Berapa lama transaksi diproses?",
+    a: "Pesanan diproses setelah admin memverifikasi pembayaran. Statusnya bisa dipantau di halaman Lacak Pesanan.",
   },
   {
-    q: "Metode pembayaran apa saja?",
-    a: "QRIS, bisa dipindai pakai m-banking atau e-wallet.",
+    q: "Bagaimana jika saldo atau token belum masuk?",
+    a: "Cek status melalui menu Lacak Pesanan menggunakan nomor pesanan Anda. Jika masih terkendala, hubungi customer service kami.",
+  },
+  {
+    q: "Apakah ada biaya tambahan?",
+    a: "Tidak ada biaya tersembunyi. Harga yang tampil sebelum pembayaran adalah total yang Anda bayar.",
   },
 ] as const;

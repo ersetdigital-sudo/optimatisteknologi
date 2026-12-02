@@ -1,9 +1,7 @@
 import { CATALOGS } from "@/data/products";
-import { SERVICES } from "@/data/services";
 import { getCatalog, type CatalogMethod, type CatalogService } from "@/lib/db/server";
 import type { WebBrand } from "@/lib/db/types";
-import { num } from "@/lib/format";
-import type { ProductCatalog, Service } from "@/types";
+import type { ProductCatalog } from "@/types";
 
 const SERVICE_CATALOG_KEY: Record<string, string> = {
   pulsa: "pulsa",
@@ -65,32 +63,4 @@ export async function getHydratedCatalog(key: string) {
     methods: storefront.methods,
     brand: storefront.brand,
   };
-}
-
-/** Kartu "Pulsa" dan "Paket Data" berbagi satu katalog, dibedakan dari `operator` grup. */
-function minPrice(catalog: ProductCatalog | undefined, slug: string) {
-  if (!catalog) return null;
-  const prices = catalog.groups
-    .filter((group) => (slug === "paket-data" ? group.operator : !group.operator))
-    .flatMap((group) => group.items.map((item) => item.price))
-    .filter((price) => Number.isFinite(price) && price > 0);
-  return prices.length ? Math.min(...prices) : null;
-}
-
-export async function getHydratedServices(): Promise<Service[]> {
-  const storefront = await getStorefront();
-  if (!storefront.brand) return SERVICES;
-
-  return SERVICES.map((service) => {
-    const key = SERVICE_CATALOG_KEY[service.slug];
-    const min = key ? minPrice(storefront.catalogs[key], service.slug) : null;
-    if (min === null) return service;
-    return {
-      ...service,
-      description: service.description.replace(
-        /(mulai\s+rp\s+)[\d.]+/i,
-        (_match, prefix: string) => `${prefix}${num(min)}`,
-      ),
-    };
-  });
 }

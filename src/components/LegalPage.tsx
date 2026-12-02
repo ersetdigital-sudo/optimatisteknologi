@@ -18,10 +18,10 @@ export function LegalPage({
 }) {
   return (
     <main>
-      <div className="hero-bg text-white">
+      <div className="border-b-2 border-txt bg-yellow">
         <div className="mx-auto max-w-3xl px-5 py-10">
           <h1 className="text-3xl font-bold">{title}</h1>
-          <p className="mt-2 text-sm text-white/85">Berlaku sejak 3 Desember 2026</p>
+          <p className="mt-2 text-sm">Berlaku sejak 3 Desember 2026</p>
         </div>
       </div>
 

@@ -715,14 +715,3 @@ export const CATALOGS: Record<string, ProductCatalog> = {
     ]
   }
 };
-
-/** Tab cepat di homepage. `nominals` dalam ribuan, dicocokkan dengan akhiran nama produk. */
-export const QUICK_TABS = [
-  { key: "pulsa", label: "Pulsa", field: "Nomor HP", placeholder: "0812 xxxx xxxx", nominals: [5, 10, 20, 25, 50, 100] },
-  { key: "pln", label: "PLN", field: "Nomor Meter / ID Pelanggan", placeholder: "1234 5678 901", nominals: [20, 50, 100, 200, 500, 1000] },
-  { key: "ewallet", label: "E-Wallet", field: "Nomor HP terdaftar", placeholder: "0812 xxxx xxxx", nominals: [20, 50, 100, 200, 300, 500] },
-] as const;
-
-export type QuickTab = (typeof QUICK_TABS)[number];
-
-export const CATALOG_KEYS = Object.keys(CATALOGS);

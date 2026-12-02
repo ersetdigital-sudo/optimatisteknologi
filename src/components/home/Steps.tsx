@@ -1,34 +1,35 @@
-import { QuickTopup } from "@/components/home/QuickTopup";
 import { STEPS } from "@/data/services";
-
-const COLORS = ["#2563eb", "#b45309", "#047857"];
 
 export function Steps() {
   return (
-    <section id="isi" className="scroll-mt-20 bg-[#eaf1fd]">
-      <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-16 lg:grid-cols-2">
-        <div>
-          <h2 className="text-2xl font-bold sm:text-3xl">Cara membeli</h2>
-          <ol className="mt-8 grid gap-4">
-            {STEPS.map((step, index) => (
-              <li key={step.title} className="card flex gap-4 p-5">
-                <span
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-lg font-bold text-white"
-                  style={{ background: COLORS[index] }}
-                >
-                  {index + 1}
-                </span>
-                <div>
-                  <p className="font-semibold">{step.title}</p>
-                  <p className="mt-1 text-sm text-mut">{step.desc}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        <QuickTopup />
+    <section id="cara" className="mx-auto max-w-[1240px] border-t-2 border-txt px-6 py-16 lg:py-20">
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+        <h2 className="max-w-[620px] text-[34px] leading-tight font-extrabold tracking-tight lg:text-[44px]">
+          Transaksi selesai dalam 4 langkah sederhana.
+        </h2>
+        <p className="max-w-[380px] leading-relaxed text-mut">
+          Tidak perlu membuat akun atau mengunduh aplikasi. Semua proses berjalan langsung dari browser Anda.
+        </p>
       </div>
+
+      <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {STEPS.map((step, index) => (
+          <li
+            key={step.title}
+            className={`rounded-2xl border-2 border-txt p-6 shadow-hard ${index === STEPS.length - 1 ? "bg-yellow" : "bg-panel"}`}
+          >
+            <span
+              className={`mb-7 grid h-11 w-11 place-items-center rounded-xl text-lg font-extrabold ${
+                index === STEPS.length - 1 ? "border-2 border-txt bg-panel" : "bg-txt text-yellow"
+              }`}
+            >
+              {index + 1}
+            </span>
+            <h3 className="mb-2 text-xl font-extrabold">{step.title}</h3>
+            <p className="text-[15px] leading-relaxed text-mut">{step.desc}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

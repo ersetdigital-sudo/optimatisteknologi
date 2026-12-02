@@ -32,11 +32,11 @@ const COLUMNS = [
 
 export function Footer() {
   return (
-    <footer className="bg-[#0b1b33] text-white">
+    <footer className="border-t-2 border-txt bg-txt text-panel">
       <div className="mx-auto max-w-6xl px-5 py-12 pb-32 lg:pb-12">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>
-            <Logo width={200} inverted />
+            <Logo className="text-panel [&_i]:text-[#2dd4a0]" />
             <p className="mt-4 max-w-xs text-sm text-white/70">{SITE.description}</p>
             {SITE.address ? <p className="mt-3 max-w-xs text-sm text-white/70">{SITE.address}</p> : null}
             {CONTACTS.map((item) => (

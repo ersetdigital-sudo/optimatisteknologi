@@ -12,10 +12,10 @@ export const SITE = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: "Beranda", href: "/" },
   { label: "Layanan", href: "/#layanan" },
-  { label: "Isi Ulang", href: "/#isi" },
+  { label: "Isi Ulang", href: "/pulsa" },
   { label: "FAQ", href: "/#faq" },
+  { label: "Lacak Pesanan", href: "/cek" },
 ] as const;
 
 
