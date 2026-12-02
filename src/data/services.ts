@@ -1,11 +1,4 @@
-import type { Service, ServiceCategory } from "@/types";
-
-export const SERVICE_FILTERS: { key: "all" | ServiceCategory; label: string }[] = [
-  { key: "all", label: "Semua" },
-  { key: "isi", label: "Isi Ulang" },
-  { key: "listrik", label: "Listrik" },
-  { key: "tagihan", label: "BPJS" },
-];
+import type { Service } from "@/types";
 
 export const SERVICES: Service[] = [
   {
@@ -14,7 +7,6 @@ export const SERVICES: Service[] = [
     description: "Mulai Rp 7.000",
     href: "/pulsa",
     category: "isi",
-    accent: "#F0EDE5",
     icon: "phone",
   },
   {
@@ -23,7 +15,6 @@ export const SERVICES: Service[] = [
     description: "Mulai Rp 7.300",
     href: "/pulsa",
     category: "isi",
-    accent: "#9FE0D0",
     icon: "wifi",
   },
   {
@@ -32,7 +23,6 @@ export const SERVICES: Service[] = [
     description: "9 e-wallet · Mulai Rp 11.000",
     href: "/ewallet",
     category: "isi",
-    accent: "#B8DCEA",
     icon: "wallet",
   },
   {
@@ -41,7 +31,6 @@ export const SERVICES: Service[] = [
     description: "12 game · Mulai Rp 1.000",
     href: "/game",
     category: "isi",
-    accent: "#F2C4D4",
     icon: "gamepad",
   },
   {
@@ -50,7 +39,6 @@ export const SERVICES: Service[] = [
     description: "Mulai Rp 22.500",
     href: "/pln",
     category: "listrik",
-    accent: "#FFD98A",
     icon: "bolt",
   },
   {
@@ -59,7 +47,6 @@ export const SERVICES: Service[] = [
     description: "Iuran mulai Rp 37.500",
     href: "/bpjs",
     category: "tagihan",
-    accent: "#9FE0D0",
     icon: "shield",
   },
 ];

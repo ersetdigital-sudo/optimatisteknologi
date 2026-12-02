@@ -2,24 +2,21 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Reveal } from "@/components/Reveal";
 import { FAQS } from "@/data/services";
 
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-5 pb-24">
-      <Reveal>
-        <h2 className="mb-8 text-center text-4xl font-bold">Pertanyaan umum</h2>
-      </Reveal>
+    <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-5 py-16">
+      <h2 className="mb-6 text-center text-2xl font-bold sm:text-3xl">Pertanyaan umum</h2>
 
-      <div className="border-t border-white/10">
+      <div className="border-t border-txt/10">
         {FAQS.map((item, index) => {
           const expanded = open === index;
           return (
-            <Reveal key={item.q} delay={index * 0.05}>
-              <div className="border-b border-white/10">
+            <div key={item.q}>
+              <div className="border-b border-txt/10">
                 <h3>
                   <button
                     type="button"
@@ -54,7 +51,7 @@ export function Faq() {
                   )}
                 </AnimatePresence>
               </div>
-            </Reveal>
+            </div>
           );
         })}
       </div>

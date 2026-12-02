@@ -16,16 +16,16 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: 80,
-          background: "#004643",
-          color: "#F0EDE5",
+          background: "#FFFFFF",
+          color: "#12201F",
         }}
       >
         <div style={{ fontSize: 44, fontWeight: 700 }}>{SITE.name}</div>
         <div style={{ marginTop: 40, fontSize: 80, display: "flex", flexDirection: "column" }}>
           <span>Isi ulang apa saja,</span>
-          <span style={{ color: "#9FE0D0" }}>dari satu tempat.</span>
+          <span style={{ color: "#004643" }}>dari satu tempat.</span>
         </div>
-        <div style={{ marginTop: 40, fontSize: 30, color: "#B4CEC8" }}>
+        <div style={{ marginTop: 40, fontSize: 30, color: "#556563" }}>
           Pulsa · Paket Data · Token PLN · E-Wallet · Game · BPJS
         </div>
       </div>

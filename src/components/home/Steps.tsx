@@ -1,35 +1,34 @@
-import { Reveal } from "@/components/Reveal";
 import { QuickTopup } from "@/components/home/QuickTopup";
 import { STEPS } from "@/data/services";
 
+const COLORS = ["#2563eb", "#b45309", "#047857"];
+
 export function Steps() {
   return (
-    <section id="isi" className="mx-auto grid max-w-6xl scroll-mt-20 items-start gap-12 px-5 pb-24 lg:grid-cols-2">
-      <div>
-        <Reveal>
-          <h2 className="text-4xl font-bold md:text-5xl">Tiga langkah, selesai.</h2>
-        </Reveal>
-
-        <ol className="mt-10 space-y-8">
-          {STEPS.map((step, index) => (
-            <Reveal key={step.title} delay={index * 0.08}>
-              <li className="flex gap-5">
-                <span className="hd text-2xl font-bold text-lime">
-                  {String(index + 1).padStart(2, "0")}
+    <section id="isi" className="scroll-mt-20 bg-[#eaf1fd]">
+      <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-16 lg:grid-cols-2">
+        <div>
+          <h2 className="text-2xl font-bold sm:text-3xl">Cara membeli</h2>
+          <ol className="mt-8 grid gap-4">
+            {STEPS.map((step, index) => (
+              <li key={step.title} className="card flex gap-4 p-5">
+                <span
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-lg font-bold text-white"
+                  style={{ background: COLORS[index] }}
+                >
+                  {index + 1}
                 </span>
                 <div>
-                  <p className="text-lg font-bold">{step.title}</p>
-                  <p className="text-mut">{step.desc}</p>
+                  <p className="font-semibold">{step.title}</p>
+                  <p className="mt-1 text-sm text-mut">{step.desc}</p>
                 </div>
               </li>
-            </Reveal>
-          ))}
-        </ol>
-      </div>
+            ))}
+          </ol>
+        </div>
 
-      <Reveal delay={0.1}>
         <QuickTopup />
-      </Reveal>
+      </div>
     </section>
   );
 }

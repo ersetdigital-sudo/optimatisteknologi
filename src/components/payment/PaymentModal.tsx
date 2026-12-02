@@ -308,7 +308,7 @@ export function PaymentModal({
               <>
                 <ModalHead label="PILIH METODE PEMBAYARAN" onClose={onClose} />
 
-                <div className="grid gap-2 rounded-2xl bg-white/5 p-3.5 text-sm">
+                <div className="grid gap-2 rounded-2xl bg-txt/5 p-3.5 text-sm">
                   <Row label="Produk" value={productName} />
                   <Row label={serviceLabel} value={target} />
                   <Row label="Harga" value={rp(productPrice)} accent />
@@ -317,7 +317,7 @@ export function PaymentModal({
                   )}
                 </div>
 
-                <div className="mt-3 rounded-2xl border border-white/10 bg-white/[0.02] p-3.5">
+                <div className="mt-3 rounded-2xl border border-txt/10 bg-txt/[0.02] p-3.5">
                   <p className="text-xs font-bold text-mut">Kode promo</p>
                   {appliedVoucher ? (
                     <div className="mt-2 flex items-center justify-between gap-3 rounded-xl bg-lime/10 px-3 py-2">
@@ -344,7 +344,7 @@ export function PaymentModal({
                           autoComplete="off"
                           aria-label="Kode promo"
                           placeholder="Masukkan kode"
-                          className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm uppercase outline-none transition focus:border-lime"
+                          className="min-w-0 flex-1 rounded-xl border border-txt/10 bg-txt/5 px-3 py-2 text-sm uppercase outline-none transition focus:border-lime"
                         />
                         <button
                           type="button"
@@ -382,7 +382,7 @@ export function PaymentModal({
                             type="button"
                             disabled={Boolean(creatingId)}
                             onClick={() => void choose(item)}
-                            className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-lime/15 bg-white/[0.02] p-3 text-left transition hover:border-lime/50 disabled:cursor-wait disabled:opacity-60"
+                            className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-lime/15 bg-txt/[0.02] p-3 text-left transition hover:border-lime/50 disabled:cursor-wait disabled:opacity-60"
                           >
                             <MethodBadge method={item} />
                             <span className="min-w-0 flex-1">
@@ -519,7 +519,7 @@ export function PaymentModal({
                   </p>
                 </div>
 
-                <div className="mt-5 grid gap-2 rounded-2xl bg-white/5 p-3.5 text-sm">
+                <div className="mt-5 grid gap-2 rounded-2xl bg-txt/5 p-3.5 text-sm">
                   <Row label="No. pesanan" value={invoice} />
                   <Row label="Produk" value={productName} />
                   <Row label={serviceLabel} value={target || "-"} />
@@ -561,7 +561,7 @@ export function PaymentModal({
                   </p>
                 </div>
 
-                <div className="mt-5 grid gap-2 rounded-2xl bg-white/5 p-3.5 text-sm">
+                <div className="mt-5 grid gap-2 rounded-2xl bg-txt/5 p-3.5 text-sm">
                   <Row label="No. pesanan" value={invoice} />
                   <Row label="Metode" value={method?.name ?? "-"} />
                   <Row label="Total" value={rp(displayTotal)} accent />

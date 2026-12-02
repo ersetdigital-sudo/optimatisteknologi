@@ -31,9 +31,10 @@ export function QuickTopup() {
   })();
 
   return (
-    <div className="card min-w-0 p-6 md:p-8">
+    <div className="card min-w-0 p-5 sm:p-7">
+      <h2 className="mb-4 text-lg font-bold">Isi ulang cepat</h2>
       <div
-        className="no-scrollbar flex gap-1 overflow-x-auto rounded-full bg-white/5 p-1 text-xs font-bold sm:text-sm"
+        className="no-scrollbar flex gap-1 overflow-x-auto rounded-full bg-txt/5 p-1 text-xs font-bold sm:text-sm"
         role="tablist"
         aria-label="Pilih jenis isi ulang"
       >
@@ -70,7 +71,7 @@ export function QuickTopup() {
         placeholder={active.placeholder}
         inputMode="numeric"
         autoComplete="off"
-        className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none transition focus:border-lime"
+        className="mt-2 w-full rounded-xl border border-txt/10 bg-txt/5 px-4 py-3 outline-none transition focus:border-lime"
       />
 
       <p className="mt-6 text-sm text-mut">Pilih nominal</p>
@@ -95,7 +96,7 @@ export function QuickTopup() {
                 className={`rounded-xl border py-3 text-sm font-bold transition ${
                   active_
                     ? "border-lime bg-lime/10"
-                    : "border-white/10 hover:border-lime/50"
+                    : "border-txt/10 hover:border-lime/50"
                 }`}
               >
                 {value >= 1000 ? `${value / 1000}jt` : `${value}rb`}
@@ -105,7 +106,7 @@ export function QuickTopup() {
         </motion.div>
       </AnimatePresence>
 
-      <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-5">
+      <div className="mt-6 flex items-center justify-between border-t border-txt/10 pt-5">
         <p className="text-sm text-mut">Harga tampil di langkah berikut.</p>
         <Link
           href={href}

@@ -22,10 +22,10 @@ type PublicOrder = {
 };
 
 const STATUS: Record<PublicStatus, { label: string; color: string }> = {
-  sukses: { label: "Berhasil", color: "#F0EDE5" },
-  diproses: { label: "Sedang diproses", color: "#9FE0D0" },
-  menunggu: { label: "Menunggu pembayaran", color: "#FFD98A" },
-  gagal: { label: "Dibatalkan", color: "#FFB4A8" },
+  sukses: { label: "Berhasil", color: "#0F766E" },
+  diproses: { label: "Sedang diproses", color: "#1D4ED8" },
+  menunggu: { label: "Menunggu pembayaran", color: "#8A5A00" },
+  gagal: { label: "Dibatalkan", color: "#B42318" },
 };
 
 export function TransactionChecker() {
@@ -117,7 +117,7 @@ export function TransactionChecker() {
           autoComplete="off"
           aria-label="Nomor pesanan"
           placeholder="OPT-XXXXXX"
-          className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-lg tracking-wide uppercase outline-none transition focus:border-lime"
+          className="min-w-0 flex-1 rounded-xl border border-txt/10 bg-txt/5 px-4 py-3 text-lg tracking-wide uppercase outline-none transition focus:border-lime"
         />
         <button
           type="submit"
@@ -186,7 +186,7 @@ export function TransactionChecker() {
                 <li key={step.label} className="flex gap-3">
                   <span
                     className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                      step.done ? "bg-lime text-bg" : "border-2 border-white/20 text-mut"
+                      step.done ? "bg-lime text-bg" : "border-2 border-txt/20 text-mut"
                     }`}
                   >
                     {step.done ? "✓" : index + 1}
@@ -227,7 +227,7 @@ export function TransactionChecker() {
 
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between gap-4 border-b border-white/5 py-2 text-sm">
+    <div className="flex justify-between gap-4 border-b border-txt/5 py-2 text-sm">
       <span className="text-mut">{label}</span>
       <b className="text-right break-all">{value}</b>
     </div>

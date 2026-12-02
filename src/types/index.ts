@@ -7,8 +7,6 @@ export interface Service {
   description: string;
   href: string;
   category: ServiceCategory;
-  /** warna aksen ikon */
-  accent: string;
   /** nama ikon dari components/icons */
   icon: IconName;
   /** label kecil di atas deskripsi, mis. "LARIS" */

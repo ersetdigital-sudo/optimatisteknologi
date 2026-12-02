@@ -18,21 +18,3 @@ export const NAV_LINKS = [
   { label: "FAQ", href: "/#faq" },
 ] as const;
 
-export const MARQUEE_ITEMS = [
-  "TELKOMSEL",
-  "XL",
-  "INDOSAT",
-  "TRI",
-  "SMARTFREN",
-  "PLN",
-  "BPJS",
-  "DANA",
-  "OVO",
-  "GOPAY",
-  "SHOPEEPAY",
-  "MOBILE LEGENDS",
-  "FREE FIRE",
-  "PUBG",
-  "GENSHIN",
-] as const;
-

@@ -1,6 +1,5 @@
 import { Faq } from "@/components/home/Faq";
 import { Hero } from "@/components/home/Hero";
-import { Marquee } from "@/components/home/Marquee";
 import { ServiceGrid } from "@/components/home/ServiceGrid";
 import { Steps } from "@/components/home/Steps";
 import { FAQS } from "@/data/services";
@@ -22,8 +21,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero services={services} />
-      <Marquee />
+      <Hero />
       <ServiceGrid services={services} />
       <Steps />
       <Faq />

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { BrandImage } from "@/components/BrandImage";
 import { PaymentModal } from "@/components/payment/PaymentModal";
+import { accentStyle } from "@/data/accents";
 import { OPERATORS, detectOperator } from "@/data/operators";
 import { rp } from "@/lib/format";
 import { itemLabel } from "@/lib/item-label";
@@ -183,13 +184,15 @@ export function ProductView({
 
   return (
     <>
-      <main className="mx-auto grid max-w-6xl items-start gap-x-8 gap-y-6 px-5 py-8 pb-28 lg:grid-cols-[380px_1fr] lg:grid-rows-[auto_auto_1fr] lg:pb-10">
-        <header className="rounded-card bg-lime p-4 text-bg sm:p-8 lg:col-span-2">
-          <h1 className="text-2xl leading-tight font-extrabold sm:text-5xl">{catalog.title}</h1>
-          <p className="mt-2 max-w-xl text-xs text-bg/80 sm:text-base">{catalog.desc}</p>
+      <main
+        style={accentStyle(catalog.key)}
+        className="mx-auto grid max-w-6xl items-start gap-x-8 gap-y-6 px-5 py-8 pb-28 lg:grid-cols-[380px_1fr] lg:grid-rows-[auto_auto_1fr] lg:pb-10">
+        <header className="rounded-card bg-[linear-gradient(120deg,#0b2a5b,var(--accent))] p-4 text-white sm:p-7 lg:col-span-2">
+          <h1 className="text-2xl leading-tight font-bold sm:text-4xl">{catalog.title}</h1>
+          <p className="mt-2 max-w-xl text-xs text-white/85 sm:text-base">{catalog.desc}</p>
           <ul className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-bold sm:mt-4 sm:gap-2 sm:text-sm">
             {["Tanpa daftar akun", "Bayar pakai QRIS", "Status bisa dicek kapan saja"].map((point) => (
-              <li key={point} className="flex items-center gap-1.5 rounded-full bg-bg/10 px-2.5 py-1 sm:px-3 sm:py-1.5">
+              <li key={point} className="flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 sm:px-3 sm:py-1.5">
                 <span aria-hidden="true">✓</span>
                 {point}
               </li>
@@ -200,7 +203,7 @@ export function ProductView({
         <div className="lg:row-start-2">
           <div className="card p-5 sm:p-6">
             <p className="text-sm font-bold">
-              <span className="text-lime">1.</span> {targetLabel}
+              <span className="text-(--accent)">1.</span> {targetLabel}
             </p>
 
             {isDynamic ? (
@@ -220,7 +223,7 @@ export function ProductView({
                             id={`field-${field.key}`}
                             value={values[field.key] ?? ""}
                             onChange={(event) => setValue(field.key, event.target.value)}
-                            className="w-full cursor-pointer appearance-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 pr-10 text-lg outline-none transition focus:border-lime [&>option]:bg-panel [&>option]:text-txt"
+                            className="w-full cursor-pointer appearance-none rounded-xl border border-txt/10 bg-txt/5 px-4 py-3 pr-10 text-lg outline-none transition focus:border-lime [&>option]:bg-panel [&>option]:text-txt"
                           >
                             {field.options?.map((option) => (
                               <option key={option} value={option}>
@@ -250,7 +253,7 @@ export function ProductView({
                           autoComplete="off"
                           placeholder={field.placeholder}
                           aria-label={field.label}
-                          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-lg outline-none transition focus:border-lime"
+                          className="w-full rounded-xl border border-txt/10 bg-txt/5 px-4 py-3 text-lg outline-none transition focus:border-lime"
                         />
                       )}
                       {field.hint ? (
@@ -260,7 +263,7 @@ export function ProductView({
                   ))}
                 </div>
               ) : (
-                <p className="mt-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-mut">
+                <p className="mt-3 rounded-xl border border-txt/10 bg-txt/5 px-4 py-3 text-sm text-mut">
                   {activeGroupDef?.note ?? "Kode dikirim otomatis setelah pembayaran."}
                 </p>
               )
@@ -274,7 +277,7 @@ export function ProductView({
                     autoComplete="off"
                     placeholder={catalog.placeholder}
                     aria-label={catalog.label}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 pr-[110px] text-lg outline-none transition focus:border-lime"
+                    className="w-full rounded-xl border border-txt/10 bg-txt/5 px-4 py-3 pr-[110px] text-lg outline-none transition focus:border-lime"
                   />
                   {operator?.logo ? (
                     <span className="absolute top-1/2 right-2 flex h-[34px] w-[92px] -translate-y-1/2 items-center justify-center rounded-lg bg-white px-2">
@@ -312,8 +315,8 @@ export function ProductView({
                       title={op.name}
                       className={`relative flex h-[46px] items-center justify-center rounded-xl border-2 bg-white px-2 transition ${
                         isActive
-                          ? "border-lime opacity-100 shadow-[0_0_0_3px_rgba(240,237,229,0.3)]"
-                          : "border-transparent opacity-35 grayscale"
+                          ? "border-lime opacity-100 shadow-[0_0_0_3px_rgba(0,70,67,0.18)]"
+                          : "border-txt/10 opacity-40 grayscale"
                       }`}
                     >
                       {op.logo ? (
@@ -341,7 +344,7 @@ export function ProductView({
 
         <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-2">
           <p className="mb-5 text-sm font-bold">
-            <span className="text-lime">2.</span> Pilih produk
+            <span className="text-(--accent)">2.</span> Pilih produk
           </p>
 
           {catalog.tabs && (
@@ -359,8 +362,8 @@ export function ProductView({
                   onClick={() => switchGroup(index)}
                   className={`shrink-0 cursor-pointer rounded-full border px-4 py-2 text-sm font-bold whitespace-nowrap transition ${
                     activeGroup === index
-                      ? "border-lime bg-lime text-bg"
-                      : "border-lime/25 text-txt hover:border-lime/60"
+                      ? "border-(--accent) bg-(--accent) text-white"
+                      : "border-txt/15 bg-panel text-txt hover:border-(--accent)"
                   }`}
                 >
                   {group.name}
@@ -408,7 +411,9 @@ export function ProductView({
                             aria-pressed={isSelected}
                             aria-label={`${item.name}, ${rp(item.price)}`}
                             className={`flex cursor-pointer flex-col overflow-hidden rounded-2xl text-left transition hover:-translate-y-0.5 ${
-                              isSelected ? "bg-lime text-bg" : "bg-panel hover:bg-[#0d5a54]"
+                              isSelected
+                                ? "border-t-4 border-(--accent) bg-(--accent) text-white shadow-lg"
+                                : "border border-t-4 border-txt/10 border-t-(--accent) bg-panel shadow-sm hover:border-(--accent)"
                             }`}
                           >
                             <span className="flex-1 px-3.5 pt-3.5 pb-3">
@@ -430,12 +435,12 @@ export function ProductView({
                             </span>
                             <span
                               className={`relative flex items-center justify-between gap-2 border-t-2 border-dashed px-3.5 py-2.5 text-sm font-bold ${
-                                isSelected ? "border-bg/30" : "border-bg bg-white/5 text-lime"
+                                isSelected ? "border-bg/30" : "border-(--accent)/30 bg-(--accent)/8 text-(--accent)"
                               }`}
                             >
                               {/* Dua lekukan sobekan voucher */}
-                              <span aria-hidden="true" className="absolute -top-[9px] -left-2 h-4 w-4 rounded-full bg-bg" />
-                              <span aria-hidden="true" className="absolute -top-[9px] -right-2 h-4 w-4 rounded-full bg-bg" />
+                              <span aria-hidden="true" className="absolute -top-[9px] -left-2 h-4 w-4 rounded-full border border-txt/10 bg-bg" />
+                              <span aria-hidden="true" className="absolute -top-[9px] -right-2 h-4 w-4 rounded-full border border-txt/10 bg-bg" />
                               {rp(item.price)}
                               {isSelected ? <span aria-hidden="true">✓</span> : null}
                             </span>
@@ -452,19 +457,19 @@ export function ProductView({
 
         <div className="card hidden p-6 lg:sticky lg:top-24 lg:row-start-3 lg:block">
           <p className="text-sm font-bold">
-            <span className="text-lime">3.</span> Ringkasan
+            <span className="text-(--accent)">3.</span> Ringkasan
           </p>
 
-          <div className="mt-3 grid gap-2 rounded-xl bg-white/5 p-4 text-sm">
+          <div className="mt-3 grid gap-2 rounded-xl bg-txt/5 p-4 text-sm">
             <div className="flex justify-between gap-3">
               <span className="text-mut">Produk</span>
               <span className="font-bold text-right">{selectedItem?.name ?? "-"}</span>
             </div>
-            <div className="flex justify-between gap-3 border-t border-white/10 pt-2">
+            <div className="flex justify-between gap-3 border-t border-txt/10 pt-2">
               <span className="text-mut">{targetLabel}</span>
               <span className="font-bold text-right">{target || "-"}</span>
             </div>
-            <div className="flex justify-between gap-3 border-t border-white/10 pt-2">
+            <div className="flex justify-between gap-3 border-t border-txt/10 pt-2">
               <span className="text-mut">Total</span>
               <span className="hd text-xl font-bold text-lime">
                 {rp(selectedItem?.price ?? 0)}
@@ -492,7 +497,7 @@ export function ProductView({
           </p>
         ) : null}
 
-        <div className="border-t border-white/10 bg-bg/95 px-5 py-3 backdrop-blur-xl">
+        <div className="border-t border-txt/10 bg-bg/95 px-5 py-3 backdrop-blur-xl">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="truncate text-xs text-mut">

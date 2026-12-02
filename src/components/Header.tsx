@@ -27,8 +27,8 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-white/5 bg-bg/80 backdrop-blur-xl transition-colors ${
-        scrolled ? "bg-bg/95" : ""
+      className={`sticky top-0 z-50 border-b border-txt/10 bg-panel/90 backdrop-blur-xl transition-shadow ${
+        scrolled ? "shadow-sm" : ""
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
@@ -43,14 +43,14 @@ export function Header() {
               href={link.href}
               className={
                 link.href === "/" && isHome
-                  ? "text-txt transition hover:text-white"
-                  : "transition hover:text-white"
+                  ? "text-txt transition hover:text-lime"
+                  : "transition hover:text-lime"
               }
             >
               {link.label}
             </Link>
           ))}
-          <Link href="/cek" className="font-bold text-lime transition hover:text-white">
+          <Link href="/cek" className="font-bold text-lime transition hover:text-lime">
             Cek Transaksi
           </Link>
         </nav>
@@ -69,7 +69,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Tutup menu" : "Buka menu"}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-txt transition hover:border-lime/40 md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-txt/10 text-txt transition hover:border-lime/40 md:hidden"
           >
             <span className="relative block h-3 w-4">
               <span
@@ -101,12 +101,12 @@ export function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="overflow-hidden border-t border-white/5 bg-bg/95 backdrop-blur-xl md:hidden"
+            className="overflow-hidden border-t border-txt/5 bg-panel md:hidden"
             aria-label="Navigasi mobile"
           >
             <div className="mx-auto flex max-w-6xl flex-col px-5 py-4 text-sm">
               {NAV_LINKS.map((link) => (
-                <Link key={link.href} href={link.href} className="py-3 text-mut transition hover:text-white">
+                <Link key={link.href} href={link.href} className="py-3 text-mut transition hover:text-lime">
                   {link.label}
                 </Link>
               ))}
