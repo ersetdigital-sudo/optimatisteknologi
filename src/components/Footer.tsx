@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
-import { SITE } from "@/data/site";
+import { CONTACTS, SITE } from "@/data/site";
 
 const COLUMNS = [
   {
@@ -20,24 +20,26 @@ const COLUMNS = [
       { label: "Cek Transaksi", href: "/cek" },
     ],
   },
+  {
+    title: "Informasi",
+    links: [
+      { label: "Syarat & Ketentuan", href: "/syarat-ketentuan" },
+      { label: "Kebijakan Privasi", href: "/privasi" },
+      { label: "Pengembalian Dana", href: "/pengembalian-dana" },
+    ],
+  },
 ];
 
 export function Footer() {
-  // Kontak hanya tampil kalau sudah diisi; tidak ada data karangan.
-  const contacts = [
-    SITE.waNumber ? { label: "WhatsApp CS", href: `https://wa.me/${SITE.waNumber}` } : null,
-    SITE.email ? { label: SITE.email, href: `mailto:${SITE.email}` } : null,
-  ].filter((item) => item !== null);
-
   return (
     <footer className="bg-[#0b1b33] text-white">
       <div className="mx-auto max-w-6xl px-5 py-12 pb-32 lg:pb-12">
-        <div className="grid gap-8 sm:grid-cols-[2fr_1fr_1fr]">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>
             <Logo width={200} inverted />
             <p className="mt-4 max-w-xs text-sm text-white/70">{SITE.description}</p>
             {SITE.address ? <p className="mt-3 max-w-xs text-sm text-white/70">{SITE.address}</p> : null}
-            {contacts.map((item) => (
+            {CONTACTS.map((item) => (
               <a key={item.href} href={item.href} className="mt-3 block text-sm font-semibold text-[#5eead4]">
                 {item.label}
               </a>

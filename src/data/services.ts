@@ -13,7 +13,7 @@ export const SERVICES: Service[] = [
     slug: "paket-data",
     name: "Paket Data",
     description: "Mulai Rp 7.300",
-    href: "/pulsa",
+    href: "/pulsa?jenis=data",
     category: "isi",
     icon: "wifi",
   },

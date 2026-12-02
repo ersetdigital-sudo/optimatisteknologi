@@ -12,6 +12,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/game", priority: 0.9, freq: "weekly" },
     { path: "/bpjs", priority: 0.9, freq: "weekly" },
     { path: "/cek", priority: 0.6, freq: "monthly" },
+    { path: "/syarat-ketentuan", priority: 0.3, freq: "yearly" },
+    { path: "/privasi", priority: 0.3, freq: "yearly" },
+    { path: "/pengembalian-dana", priority: 0.3, freq: "yearly" },
   ];
 
   return routes.map((route) => ({

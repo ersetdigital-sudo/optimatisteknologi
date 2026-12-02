@@ -410,6 +410,14 @@ export function PaymentModal({
                     {error}
                   </p>
                 ) : null}
+
+                <p className="mt-4 text-center text-xs text-mut">
+                  Dengan membayar, kamu menyetujui{" "}
+                  <Link href="/syarat-ketentuan" target="_blank" className="font-semibold underline">
+                    Syarat &amp; Ketentuan
+                  </Link>
+                  .
+                </p>
               </>
             )}
 

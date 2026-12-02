@@ -3,7 +3,7 @@ import { ProductView } from "@/components/product/ProductView";
 import { getHydratedCatalog } from "@/lib/catalog-hydrate";
 import { SITE } from "@/data/site";
 
-type SearchParams = { no?: string; nominal?: string };
+type SearchParams = { no?: string; nominal?: string; jenis?: string };
 
 export type ProductPageProps = {
   catalogKey: string;
@@ -47,6 +47,7 @@ export async function ProductPage({ catalogKey, searchParams }: ProductPageProps
         qrisImageUrl={brand?.qris_image_url ?? null}
         initialNumber={params.no ?? ""}
         initialNominal={params.nominal}
+        initialKind={params.jenis}
       />
       <script
         type="application/ld+json"

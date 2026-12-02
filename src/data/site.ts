@@ -18,3 +18,9 @@ export const NAV_LINKS = [
   { label: "FAQ", href: "/#faq" },
 ] as const;
 
+
+/** Kontak hanya tampil kalau sudah diisi; tidak ada data karangan. */
+export const CONTACTS: { label: string; href: string }[] = [
+  ...(SITE.waNumber ? [{ label: "WhatsApp CS", href: `https://wa.me/${SITE.waNumber}` }] : []),
+  ...(SITE.email ? [{ label: SITE.email as string, href: `mailto:${SITE.email}` }] : []),
+];
