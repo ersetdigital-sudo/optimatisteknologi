@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
+import { QrCode } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { BrandImage } from "@/components/BrandImage";
 import { SITE } from "@/data/site";
@@ -633,11 +634,19 @@ function Row({ label, value, accent }: { label: string; value: string; accent?: 
 }
 
 function MethodBadge({ method }: { method: CheckoutMethod }) {
+  if (method.type === "qr") {
+    return (
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-lime text-bg">
+        <QrCode aria-hidden="true" size={28} />
+      </span>
+    );
+  }
+
   return (
     <span className="relative flex h-11 w-[68px] shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-white px-2">
-      {method.type === "qr" || METHOD_LOGOS[method.name] ? (
+      {METHOD_LOGOS[method.name] ? (
         <BrandImage
-          src={method.type === "qr" ? "/images/payments/qris.svg" : METHOD_LOGOS[method.name]}
+          src={METHOD_LOGOS[method.name]}
           alt={method.name}
           sizes="60px"
           className="object-contain"
