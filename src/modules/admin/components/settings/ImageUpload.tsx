@@ -70,7 +70,7 @@ export function ImageUpload({
         return;
       }
       onUploaded(result.url);
-      toast.success("Gambar berhasil diupload. Simpan perubahan untuk menerapkan.");
+      toast.success("Gambar berhasil diupload. Tekan Simpan untuk menerapkan.");
     } catch {
       toast.error("Gagal mengupload gambar. Coba lagi.");
     } finally {

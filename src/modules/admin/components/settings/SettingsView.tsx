@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { CreditCard, Loader2, QrCode, Save } from "../../icons";
+import { CreditCard, Loader2, Pencil, QrCode, Save } from "../../icons";
 import { PageHero } from "../ui/PageHero";
 import { Toggle } from "../ui/Toggle";
 import { BrandMark } from "../ui/BrandMark";
@@ -56,6 +56,8 @@ export function SettingsView({
   );
   const [pending, setPending] = useState(false);
   const [uploading, setUploading] = useState(false);
+  // Toko yang sudah punya QRIS dibuka terkunci (tombolnya "Edit").
+  const [editing, setEditing] = useState(!brand.qris_image_url);
 
   const deadlineOptions = DEADLINE_OPTIONS.some(
     (option) => option.value === batas,
@@ -111,39 +113,76 @@ export function SettingsView({
       return;
     }
     toast.success(result.message);
+    setEditing(false);
     router.refresh();
   }
 
   return (
-    <div className="adm-page">
+    <div className="adm-page adm-settings">
       <PageHero
         icon={CreditCard}
         title="Pembayaran & Brand"
-        subtitle="Atur pembayaran, QRIS, dan identitas dashboard"
+        subtitle="QRIS, info toko, dan aturan transaksi"
         actions={
-          <button
-            type="submit"
-            form="adm-settings-form"
-            className="adm-btn"
-            disabled={pending || uploading}
-          >
-            {pending ? (
-              <Loader2 size={18} className="adm-spin" />
-            ) : (
-              <Save size={18} />
-            )}
-            {pending ? "Menyimpan..." : "Simpan perubahan"}
-          </button>
+          // key berbeda: tombol Edit tidak boleh berubah jadi tombol submit saat diklik.
+          editing ? (
+            <button
+              key="simpan"
+              type="submit"
+              form="adm-settings-form"
+              className="adm-btn"
+              disabled={pending || uploading}
+            >
+              {pending ? (
+                <Loader2 size={18} className="adm-spin" />
+              ) : (
+                <Save size={18} />
+              )}
+              {pending ? "Menyimpan..." : "Simpan"}
+            </button>
+          ) : (
+            <button
+              key="edit"
+              type="button"
+              className="adm-btn adm-btn-out"
+              onClick={() => setEditing(true)}
+            >
+              <Pencil size={18} />
+              Edit
+            </button>
+          )
         }
       />
 
       <form id="adm-settings-form" onSubmit={handleSubmit}>
-        <div className="adm-grid adm-grid-2 adm-settings-grid">
-          <div className="adm-card">
-            <h2>Metode bayar</h2>
-            <p className="adm-hint adm-card-intro">
-              Yang dimatikan tidak muncul di form checkout.
-            </p>
+        <fieldset className="adm-settings-fields" disabled={!editing || pending}>
+          <section className="adm-card">
+            <h2>Pembayaran</h2>
+            <div className="adm-qris-row">
+              <div className="adm-qris-preview">
+                {qrisUrl ? (
+                  <img src={qrisUrl} alt="Gambar QRIS brand" />
+                ) : (
+                  <QrCode size={34} />
+                )}
+              </div>
+              <div className="adm-qris-actions">
+                <b>{qrisUrl ? "QRIS terpasang" : "QRIS belum diupload"}</b>
+                {editing && (
+                  <>
+                    <ImageUpload
+                      kind="qris"
+                      label={qrisUrl ? "Ganti gambar" : "Upload QRIS"}
+                      disabled={pending}
+                      onUploaded={setQrisUrl}
+                      onUploadingChange={setUploading}
+                    />
+                    <span className="adm-hint">PNG atau JPG, maks 2 MB</span>
+                  </>
+                )}
+              </div>
+            </div>
+
             <div className="adm-pm-list">
               {methods.length === 0 ? (
                 <p className="adm-hint">Belum ada metode bayar.</p>
@@ -172,92 +211,36 @@ export function SettingsView({
                     <Toggle
                       checked={method.aktif}
                       onChange={(aktif) => updateMethod(method.id, { aktif })}
-                      disabled={pending}
                       label={`${method.aktif ? "Nonaktifkan" : "Aktifkan"} ${method.nama}`}
                     />
                   </div>
                 ))
               )}
             </div>
-          </div>
+          </section>
 
-          <div className="adm-settings-column">
-            <div className="adm-card adm-qris-card">
-              <h2>Gambar QRIS</h2>
-              <div className="adm-qris-row">
-                <div className="adm-qris-preview">
-                  {qrisUrl ? (
-                    <img src={qrisUrl} alt="Gambar QRIS brand" />
-                  ) : (
-                    <>
-                      <QrCode size={34} />
-                      <span>Belum ada gambar QRIS</span>
-                    </>
-                  )}
-                </div>
-                <div className="adm-qris-actions">
-                  <b className="adm-file-name">
-                    {qrisUrl
-                      ? decodeURIComponent(qrisUrl.split("/").pop() ?? "qris.jpg")
-                      : "Gambar QRIS belum diatur"}
-                  </b>
-                  <span className="adm-hint">PNG atau JPG, maks 2 MB</span>
+          <section className="adm-card">
+            <h2>Toko</h2>
+            <div className="adm-logo-row">
+              <BrandMark
+                name={nama || brand.nama}
+                logoUrl={logoUrl}
+                color={brand.warna_utama}
+                size="lg"
+              />
+              {editing && (
+                <>
                   <ImageUpload
-                    kind="qris"
-                    label="Ganti gambar"
+                    kind="logo"
+                    label="Ganti logo"
                     disabled={pending}
-                    onUploaded={setQrisUrl}
+                    small
+                    onUploaded={setLogoUrl}
                     onUploadingChange={setUploading}
                   />
-                </div>
-              </div>
-            </div>
-
-            <div className="adm-card adm-wa-card">
-              <h2>WhatsApp CS</h2>
-              <label className="adm-field">
-                <span>Nomor penerima bukti bayar</span>
-                <input
-                  type="tel"
-                  value={wa}
-                  onChange={(event) => setWa(event.target.value)}
-                  placeholder="0857-1117-2317"
-                  inputMode="tel"
-                />
-              </label>
-              <div className="adm-note adm-note-ok adm-wa-example">
-                {`Halo CS ${nama}, saya ingin konfirmasi pembayaran:
-Kode referensi: REF-${brand.kode_ref}-000001
-Produk: Token PLN 100.000
-Total: Rp101.500`}
-              </div>
-            </div>
-          </div>
-
-          <div className="adm-card adm-brand-card">
-            <h2>Identitas brand</h2>
-            <div className="adm-logo-block">
-              <div className="adm-logo-row">
-                <BrandMark
-                  name={nama || brand.nama}
-                  logoUrl={logoUrl}
-                  color={brand.warna_utama}
-                  size="lg"
-                />
-                <ImageUpload
-                  kind="logo"
-                  label="Upload logo"
-                  disabled={pending}
-                  small
-                  onUploaded={setLogoUrl}
-                  onUploadingChange={setUploading}
-                />
-              </div>
-              <p className="adm-hint">
-                Panduan logo: 512×512 px (rasio 1:1), minimal 128×128 px,
-                PNG transparan atau JPG, maks. 2 MB. Logo tampil di dashboard
-                admin.
-              </p>
+                  <span className="adm-hint">Persegi, maks 2 MB</span>
+                </>
+              )}
             </div>
             <div className="adm-brand-fields">
               <label className="adm-field">
@@ -269,6 +252,16 @@ Total: Rp101.500`}
                 />
               </label>
               <label className="adm-field">
+                <span>WhatsApp CS</span>
+                <input
+                  type="tel"
+                  value={wa}
+                  onChange={(event) => setWa(event.target.value)}
+                  placeholder="08xxxxxxxxxx"
+                  inputMode="tel"
+                />
+              </label>
+              <label className="adm-field adm-field-wide">
                 <span>Tagline</span>
                 <input
                   value={tagline}
@@ -277,9 +270,18 @@ Total: Rp101.500`}
                 />
               </label>
             </div>
-          </div>
+            <details className="adm-wa-example">
+              <summary>Contoh pesan konfirmasi ke WhatsApp</summary>
+              <p>
+                {`Halo CS ${nama}, saya ingin konfirmasi pembayaran:
+Kode referensi: REF-${brand.kode_ref}-000001
+Produk: Token PLN 100.000
+Total: Rp101.500`}
+              </p>
+            </details>
+          </section>
 
-          <div className="adm-card adm-rules-card">
+          <section className="adm-card adm-rules-card">
             <h2>Aturan transaksi</h2>
             <div className="adm-rule-row">
               <span className="adm-rule-copy">
@@ -288,6 +290,7 @@ Total: Rp101.500`}
               </span>
               <select
                 className="adm-select"
+                aria-label="Batas waktu bayar"
                 value={batas}
                 onChange={(event) => setBatas(Number(event.target.value))}
               >
@@ -305,6 +308,7 @@ Total: Rp101.500`}
               </span>
               <select
                 className="adm-select"
+                aria-label="Batas transaksi belum bayar"
                 value={maks}
                 onChange={(event) => setMaks(Number(event.target.value))}
               >
@@ -315,11 +319,8 @@ Total: Rp101.500`}
                 ))}
               </select>
             </div>
-            <p className="adm-hint">
-              Aturan baru berlaku untuk transaksi yang dibuat setelah disimpan.
-            </p>
-          </div>
-        </div>
+          </section>
+        </fieldset>
       </form>
     </div>
   );
