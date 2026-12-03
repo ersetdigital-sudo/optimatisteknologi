@@ -1751,7 +1751,7 @@ body:has(.admin-root) .scroll-progress {
   color: #7a9a95;
 }
 
-/* ============ tema Optimatisteknologi ============ */
+/* ============ tema Optimatisteknologi: sama dengan situs (krem, garis hitam, kuning, hijau) ============ */
 
 html:has(.admin-root),
 body:has(.admin-root) {
@@ -1759,33 +1759,119 @@ body:has(.admin-root) {
 }
 
 body:has(.admin-root) {
-  background: #f0ede5;
-  color: #06302e;
+  background: #f4f1ea;
+  color: #111111;
   padding-bottom: 0 !important;
 }
 
 .admin-root {
-  --adm-ink: #06302e;
-  --adm-ink2: #0b4b47;
-  --adm-muted: #4d6e6a;
-  --adm-line: #dbd6c8;
-  --adm-soft: #f7f5f0;
-  --adm-bg: #f0ede5;
-  --adm-brand: #004643;
-  --adm-green: #16835e;
-  --adm-red: #b4325a;
+  --adm-ink: #111111;
+  --adm-ink2: #222222;
+  --adm-muted: #4a4a4a;
+  --adm-line: #d9d3c4;
+  --adm-soft: #fbf9f4;
+  --adm-bg: #f4f1ea;
+  --adm-brand: #111111;
+  --adm-green: #0e7c5a;
+  --adm-red: #b42318;
+  --adm-yellow: #ffd23f;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
 }
 
-.admin-root .adm-login-left {
-  background: #004643;
+.admin-root .adm-side {
+  border-right: 2px solid #111;
+}
+
+.admin-root .adm-side-brand {
+  border-bottom: 2px solid #111;
+}
+
+.admin-root .adm-side-foot {
+  border-top: 2px solid #111;
 }
 
 .admin-root .adm-side-brand span,
 .admin-root .adm-nav-label {
-  color: #7fa39e;
+  color: #6b6b6b;
+}
+
+.admin-root .adm-nav-link:hover {
+  background: #fff1bf;
+}
+
+.admin-root .adm-nav-link.is-active {
+  background: var(--adm-yellow);
+  color: #111;
+  box-shadow: 3px 3px 0 #111;
+  border: 2px solid #111;
+}
+
+.admin-root .adm-nav-link.is-active .adm-nav-badge {
+  background: #111;
+  color: var(--adm-yellow);
+}
+
+.admin-root .adm-card,
+.admin-root .adm-stat,
+.admin-root .adm-login-card {
+  border: 2px solid #111;
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 #111;
+}
+
+.admin-root .adm-stat:first-child {
+  background: var(--adm-yellow);
+}
+
+.admin-root .adm-btn {
+  border: 2px solid #111;
+  border-radius: 10px;
+  background: var(--adm-yellow);
+  color: #111;
+  box-shadow: 3px 3px 0 #111;
+}
+
+.admin-root .adm-btn:hover:not(:disabled) {
+  opacity: 1;
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #111;
+}
+
+.admin-root .adm-btn-out {
+  background: #fff;
+}
+
+.admin-root .adm-btn-danger {
+  background: #fff;
+  color: var(--adm-red);
+}
+
+.admin-root .adm-login-left {
+  background: #111;
+  border-top: 6px solid var(--adm-yellow);
 }
 
 .admin-root .adm-login-left .adm-brandmark {
-  background-color: #f0ede5 !important;
-  color: #004643;
+  background-color: var(--adm-yellow) !important;
+  color: #111;
+}
+
+.admin-root .adm-nav-link {
+  border: 2px solid transparent;
+}
+
+.admin-root .adm-nav-link.is-active {
+  border-color: #111;
+}
+
+.admin-root .adm-side-brand b {
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.admin-root .adm-login-brand .adm-brandmark span {
+  display: inline;
+  color: inherit;
+  font-size: inherit;
+  letter-spacing: 0;
 }

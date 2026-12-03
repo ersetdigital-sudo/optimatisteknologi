@@ -16,7 +16,7 @@ export function BrandMark({
   return (
     <span
       className={cn("adm-brandmark", `adm-brandmark-${size}`, className)}
-      style={{ backgroundColor: color || "#004643" }}
+      style={{ backgroundColor: color || "#111111" }}
       aria-hidden={logoUrl ? undefined : true}
     >
       {logoUrl ? (

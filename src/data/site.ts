@@ -12,6 +12,7 @@ export const SITE = {
 } as const;
 
 export const NAV_LINKS = [
+  { label: "Home", href: "/" },
   { label: "Layanan", href: "/#layanan" },
   { label: "Isi Ulang", href: "/pulsa" },
   { label: "FAQ", href: "/#faq" },
