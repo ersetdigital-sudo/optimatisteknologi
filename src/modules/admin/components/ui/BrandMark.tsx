@@ -1,9 +1,8 @@
-import { cn, initials } from "../../lib/utils";
+import { cn } from "../../lib/utils";
 
 export function BrandMark({
   name,
   logoUrl,
-  color,
   size = "md",
   className,
 }: {
@@ -13,17 +12,10 @@ export function BrandMark({
   size?: "sm" | "md" | "lg";
   className?: string;
 }) {
+  // Belum upload logo sendiri: pakai logo situs (app/icon.svg).
   return (
-    <span
-      className={cn("adm-brandmark", `adm-brandmark-${size}`, className)}
-      style={{ backgroundColor: color || "#111111" }}
-      aria-hidden={logoUrl ? undefined : true}
-    >
-      {logoUrl ? (
-        <img src={logoUrl} alt={`Logo ${name}`} />
-      ) : (
-        <span>{initials(name)}</span>
-      )}
+    <span className={cn("adm-brandmark", `adm-brandmark-${size}`, className)}>
+      <img src={logoUrl || "/icon.svg"} alt={`Logo ${name}`} />
     </span>
   );
 }

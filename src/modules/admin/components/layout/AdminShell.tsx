@@ -16,6 +16,7 @@ import {
 } from "../../icons";
 import { cn } from "../../lib/utils";
 import { ToastProvider } from "../providers/ToastProvider";
+import { BrandMark } from "../ui/BrandMark";
 
 type NavItem = {
   href: string;
@@ -131,6 +132,7 @@ export function AdminShell({
           </button>
 
           <div className="adm-side-brand">
+            <BrandMark name={brandName} size="lg" />
             <b>{brandName}</b>
             <span>ADMIN</span>
           </div>

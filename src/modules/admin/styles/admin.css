@@ -1869,9 +1869,8 @@ body:has(.admin-root) {
   letter-spacing: 0.02em;
 }
 
-.admin-root .adm-login-brand .adm-brandmark span {
-  display: inline;
-  color: inherit;
-  font-size: inherit;
-  letter-spacing: 0;
+/* Logo berlatar hitam: beri garis kuning supaya terlihat di panel hitam. */
+.admin-root .adm-login-left .adm-brandmark {
+  box-shadow: 0 0 0 2px var(--adm-yellow);
+  background-color: #111 !important;
 }
