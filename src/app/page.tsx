@@ -31,7 +31,7 @@ async function getServices(): Promise<ServiceCard[]> {
   // Tagihan PLN, PDAM, dan Internet & TV belum punya alur cek tagihan, jadi belum bisa dipesan.
   return [
     { name: "Pulsa", description: from(pulsa.groups.filter((g) => !g.operator)), href: "/pulsa", category: "isi", icon: "phone", tone: "bg-yellow" },
-    { name: "Paket Data", description: from(pulsa.groups.filter((g) => g.operator)), href: "/pulsa?jenis=data", category: "isi", icon: "wifi", tone: "bg-[#c9f2df]" },
+    { name: "Paket Data", description: from(pulsa.groups.filter((g) => g.operator)), href: "/pulsa", category: "isi", icon: "wifi", tone: "bg-[#c9f2df]" },
     { name: "E-Wallet", description: `${ewallet.groups.length} e-wallet · ${from(ewallet.groups)}`, href: "/ewallet", category: "isi", icon: "wallet", tone: "bg-[#cfe6ff]" },
     { name: "Top Up Game", description: `${game.groups.length} game · ${from(game.groups)}`, href: "/game", category: "isi", icon: "gamepad", tone: "bg-[#ffd3ea]" },
     { name: "Token PLN", description: from(pln.groups), href: "/pln", category: "listrik", icon: "bolt", tone: "bg-[#ffe7a3]" },

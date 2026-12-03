@@ -1,43 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { BrandImage } from "@/components/BrandImage";
-import { Icon } from "@/components/Icons";
 import { PaymentModal } from "@/components/payment/PaymentModal";
 import { HEADER_TONE } from "@/data/accents";
 import { OPERATORS, detectOperator } from "@/data/operators";
 import { rp } from "@/lib/format";
 import { highlights } from "@/lib/badges";
-import { fullAmount, itemLabel } from "@/lib/item-label";
-import type { IconName, ProductCatalog, ProductField, ProductItem } from "@/types";
+import { fullAmount } from "@/lib/item-label";
+import type { ProductCatalog, ProductField, ProductItem } from "@/types";
 
 type Selection = { group: number; item: number };
-/** Katalog pulsa dibagi dua: pulsa biasa dan paket data (grup yang punya operator). */
-type Kind = "pulsa" | "data";
-
-const KINDS: { key: Kind; label: string }[] = [
-  { key: "pulsa", label: "Pulsa" },
-  { key: "data", label: "Paket Data" },
-];
-
-/** Warna badge masa aktif / Pass di kartu nominal. */
-const UNIT_TONES: Record<string, string> = {
-  pulsa: "bg-yellow",
-  pln: "bg-[#ffe7a3]",
-  ewallet: "bg-[#cfe6ff]",
-  game: "bg-[#ffd3ea]",
-  bpjs: "bg-[#c9f2df]",
-};
-
-const ICONS: Record<string, IconName> = {
-  pulsa: "phone",
-  pln: "bolt",
-  ewallet: "wallet",
-  game: "gamepad",
-  bpjs: "shield",
-};
-
 type CheckoutMethod = {
   id: string;
   name: string;
@@ -54,7 +27,6 @@ type ProductViewProps = {
   initialNumber?: string;
   /** nominal terpilih dari query string */
   initialNominal?: string;
-  initialKind?: string;
 };
 
 /** Nominal dari beranda dalam ribuan: 20 -> "… 20rb", 1000 -> "… 1jt". */
@@ -115,7 +87,6 @@ export function ProductView({
   qrisImageUrl,
   initialNumber = "",
   initialNominal,
-  initialKind,
 }: ProductViewProps) {
   const [initialSelection] = useState(() =>
     initialNominal ? findByNominal(catalog, initialNominal) : null,
@@ -126,7 +97,6 @@ export function ProductView({
   const [selected, setSelected] = useState<Selection | null>(initialSelection);
   const [error, setError] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
-  const [kind, setKind] = useState<Kind>(initialKind === "data" ? "data" : "pulsa");
 
   const activeGroupDef = catalog.groups[activeGroup];
   /** Katalog dengan `fields` per group (game) punya form sendiri per tab. */
@@ -150,23 +120,6 @@ export function ProductView({
     selected && selectedGroup && fitsOperator(selectedGroup.operator)
       ? (selectedGroup.items[selected.item] ?? null)
       : null;
-
-  const hasKinds = Boolean(catalog.detectOperator) && catalog.groups.some((group) => group.operator);
-
-  const visibleGroups = catalog.groups
-    .map((group, groupIndex) => ({ group, groupIndex }))
-    .filter(({ group, groupIndex }) => {
-      if (catalog.tabs) return groupIndex === activeGroup;
-      if (hasKinds && Boolean(group.operator) !== (kind === "data")) return false;
-      return fitsOperator(group.operator);
-    });
-
-  // Pilihan dari tab lain tidak boleh ikut terbayar.
-  const switchKind = (next: Kind) => {
-    setKind(next);
-    setSelected(null);
-    setError(null);
-  };
 
   const switchGroup = (index: number) => {
     setActiveGroup(index);
@@ -228,276 +181,227 @@ export function ProductView({
     ? { ...values, nomor_tujuan: target }
     : { nomor_tujuan: number.trim() };
 
+  const visibleGroups = catalog.groups
+    .map((group, groupIndex) => ({ group, groupIndex }))
+    .filter(({ group, groupIndex }) => (catalog.tabs ? groupIndex === activeGroup : fitsOperator(group.operator)));
+
+  const needsNumberForData =
+    Boolean(catalog.detectOperator) && !operator && catalog.groups.some((group) => group.operator);
+
   const inputClass =
-    "w-full rounded-xl border border-txt/15 bg-panel px-4 py-3 text-lg outline-none transition focus:border-(--accent) focus:ring-4 focus:ring-(--accent)/15";
+    "w-full rounded-xl border-2 border-txt bg-panel px-4 py-3 text-lg outline-none transition focus:shadow-hard-sm";
 
   return (
-    <div style={{ "--accent": "#111111" } as React.CSSProperties}>
-      <main className="mx-auto max-w-6xl px-5 py-6 pb-28 lg:pb-12">
-        <nav aria-label="Breadcrumb" className="text-sm text-mut">
-          <Link href="/" className="hover:text-(--accent)">
-            Beranda
-          </Link>
-          <span aria-hidden="true" className="px-2">
-            /
-          </span>
-          <span className="text-txt">{catalog.title}</span>
-        </nav>
-
-        <header className={`mt-3 flex items-center gap-4 rounded-card border-2 border-txt p-4 shadow-hard sm:p-5 ${HEADER_TONE[catalog.key] ?? "bg-panel"}`}>
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-txt bg-panel text-txt sm:h-14 sm:w-14">
-            <Icon name={ICONS[catalog.key] ?? "phone"} />
-          </span>
-          <div className="min-w-0">
-            <h1 className="text-xl leading-tight font-extrabold sm:text-2xl">{catalog.title}</h1>
-            <p className="mt-1 text-xs opacity-85 sm:text-sm">{catalog.desc}</p>
-          </div>
+    <>
+      {/* Kiri: layanan, tujuan, ringkasan. Kanan: daftar produk. */}
+      <main className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-x-10 gap-y-6 px-5 py-8 pb-28 lg:grid-cols-[380px_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr] lg:pb-12">
+        <header className={`rounded-card border-2 border-txt p-6 shadow-hard-sm ${HEADER_TONE[catalog.key] ?? "bg-panel"}`}>
+          <p className="text-xs font-bold tracking-[0.2em] uppercase">Layanan</p>
+          <h1 className="mt-3 text-2xl leading-tight font-extrabold sm:text-3xl">{catalog.title}</h1>
+          <p className="mt-3 text-sm leading-relaxed opacity-85">{catalog.desc}</p>
         </header>
 
-        <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-          <div className="grid min-w-0 grid-cols-1 gap-6">
-            <section className="card p-5 sm:p-6">
-              <StepTitle number={1}>{targetLabel}</StepTitle>
+        <section className="card p-6 lg:row-start-2">
+          <StepTitle number={1}>{targetLabel}</StepTitle>
 
-              {isDynamic ? (
-                groupFields && groupFields.length > 0 ? (
-                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                    {groupFields.map((field) => (
-                      <div key={field.key}>
-                        <label htmlFor={`field-${field.key}`} className="mb-1.5 block text-xs text-mut">
-                          {field.label}
-                        </label>
-                        {field.type === "select" ? (
-                          <select
-                            id={`field-${field.key}`}
-                            value={values[field.key] ?? ""}
-                            onChange={(event) => setValue(field.key, event.target.value)}
-                            className={`cursor-pointer ${inputClass}`}
-                          >
-                            {field.options?.map((option) => (
-                              <option key={option} value={option}>
-                                {option}
-                              </option>
-                            ))}
-                          </select>
-                        ) : (
-                          <input
-                            id={`field-${field.key}`}
-                            value={values[field.key] ?? ""}
-                            onChange={(event) => setValue(field.key, event.target.value)}
-                            inputMode={field.type === "number" ? "numeric" : "text"}
-                            autoComplete="off"
-                            placeholder={field.placeholder}
-                            className={inputClass}
-                          />
-                        )}
-                        {field.hint ? <p className="mt-1.5 text-[11px] text-mut">{field.hint}</p> : null}
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="mt-4 rounded-xl bg-(--accent)/8 px-4 py-3 text-sm text-mut">
-                    {activeGroupDef?.note ?? "Kode dikirim otomatis setelah pembayaran."}
-                  </p>
-                )
-              ) : (
-                <>
-                  <div className="relative mt-4">
-                    <input
-                      value={number}
-                      onChange={(event) => setNumber(event.target.value)}
-                      inputMode="numeric"
-                      autoComplete="off"
-                      placeholder={catalog.placeholder}
-                      aria-label={catalog.label}
-                      className={`${inputClass} ${operator ? "pr-[110px]" : ""}`}
-                    />
-                    {operator ? (
-                      <span className="absolute top-1/2 right-2 flex h-[34px] w-[92px] -translate-y-1/2 items-center justify-center">
-                        {operator.logo ? (
-                          <BrandImage src={operator.logo} alt={operator.name} sizes="84px" className="object-contain" />
-                        ) : (
-                          <span className="text-lg font-extrabold">tri</span>
-                        )}
-                      </span>
-                    ) : null}
-                  </div>
-
-                  {catalog.detectOperator ? (
-                    operator ? (
-                      <p className="mt-2 text-[13px] text-mint">
-                        ✓ Terdeteksi: <b>{operator.name}</b>
-                      </p>
-                    ) : number.replace(/\D/g, "").length >= 4 ? (
-                      <p className="mt-2 text-[13px] text-danger">Operator tidak dikenali, cek lagi nomornya.</p>
-                    ) : (
-                      <p className="mt-2 text-[13px] text-mut">
-                        Untuk {OPERATORS.map((op) => op.name).join(", ")}.
-                      </p>
-                    )
-                  ) : null}
-                </>
-              )}
-            </section>
-
-            <section className="card p-5 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <StepTitle number={2}>Pilih produk</StepTitle>
-
-                {hasKinds ? (
-                  <div className="flex rounded-full bg-txt/5 p-1 text-sm font-semibold" role="tablist" aria-label="Jenis produk">
-                    {KINDS.map((item) => (
-                      <button
-                        key={item.key}
-                        type="button"
-                        role="tab"
-                        aria-selected={kind === item.key}
-                        onClick={() => switchKind(item.key)}
-                        className={`cursor-pointer rounded-full px-4 py-1.5 transition ${
-                          kind === item.key ? "bg-(--accent) text-white" : "text-mut hover:text-txt"
-                        }`}
+          {isDynamic ? (
+            groupFields && groupFields.length > 0 ? (
+              <div className="mt-4 grid gap-3">
+                {groupFields.map((field) => (
+                  <div key={field.key}>
+                    <label htmlFor={`field-${field.key}`} className="mb-1.5 block text-xs text-mut">
+                      {field.label}
+                    </label>
+                    {field.type === "select" ? (
+                      <select
+                        id={`field-${field.key}`}
+                        value={values[field.key] ?? ""}
+                        onChange={(event) => setValue(field.key, event.target.value)}
+                        className={`cursor-pointer ${inputClass}`}
                       >
-                        {item.label}
-                      </button>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
-
-              {catalog.tabs ? (
-                <div className="no-scrollbar mt-4 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Pilih kategori produk">
-                  {catalog.groups.map((group, index) => (
-                    <button
-                      key={group.name}
-                      type="button"
-                      role="tab"
-                      aria-selected={activeGroup === index}
-                      onClick={() => switchGroup(index)}
-                      className={`shrink-0 cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition ${
-                        activeGroup === index
-                          ? "border-(--accent) bg-(--accent) text-white"
-                          : "border-txt/15 hover:border-(--accent)"
-                      }`}
-                    >
-                      {group.name}
-                    </button>
-                  ))}
-                </div>
-              ) : null}
-
-              {visibleGroups.length === 0 ? (
-                <p className="mt-4 rounded-xl bg-(--accent)/8 px-4 py-3 text-sm text-mut">
-                  {hasKinds && kind === "data" && !operator
-                    ? "Isi nomor HP dulu untuk melihat paket data operatormu."
-                    : "Produk belum tersedia. Coba lagi nanti ya."}
-                </p>
-              ) : null}
-
-              {visibleGroups.map(({ group, groupIndex }) => {
-                const marks = highlights(group.items);
-                return (
-                <div key={group.name} className="mt-5">
-                  <h2 className="text-sm font-semibold">
-                    {group.name}
-                    {catalog.key === "game" ? ` · isi ${itemLabel(group.items[0].name).sub}` : ""}
-                  </h2>
-                  {group.note ? <p className="mt-0.5 text-xs text-mut">{group.note}</p> : null}
-
-                  <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
-                    {group.items.map((item, itemIndex) => {
-                      const isSelected = selected?.group === groupIndex && selected?.item === itemIndex;
-                      const { head, sub } = itemLabel(item.name);
-                      // "AIGO Mini · 3 hari" -> badge "3 hari", keterangan "AIGO Mini".
-                      const days = sub.match(/\s*·\s*(\d+ hari)$/);
-                      const detail = days ? sub.slice(0, days.index) : "";
-                      const badge = days?.[1] ?? (item.name.includes("Pass") ? "Pass" : sub || catalog.title);
-                      const highlight = marks.get(itemIndex);
-                      const showPill = Boolean(days) || item.name.includes("Pass");
-                      const tone = isSelected ? "bg-panel" : (UNIT_TONES[catalog.key] ?? "bg-yellow");
-                      return (
-                        <button
-                          key={item.name}
-                          type="button"
-                          onClick={() => choose(groupIndex, itemIndex)}
-                          aria-pressed={isSelected}
-                          aria-label={`${item.name}, ${rp(item.price)}`}
-                          className={`relative flex cursor-pointer flex-col items-start rounded-xl border-2 border-txt p-3 text-left transition ${
-                            isSelected ? "translate-x-0.5 translate-y-0.5 bg-yellow shadow-[2px_2px_0_#111]" : "bg-panel shadow-hard-sm hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_#111]"
-                          }`}
-                        >
-                          {highlight ? (
-                            <span
-                              className={`absolute -top-2.5 right-2 rotate-3 rounded-md border-2 border-txt px-2 py-0.5 text-[10px] font-extrabold ${
-                                highlight === "Termurah" ? "bg-mint text-panel" : "bg-[#d92d20] text-panel"
-                              }`}
-                            >
-                              {highlight}
-                            </span>
-                          ) : null}
-                          {isSelected ? (
-                            <span aria-hidden="true" className="absolute -top-2 -left-2 flex h-6 w-6 items-center justify-center rounded-full bg-txt text-xs font-bold text-yellow">
-                              ✓
-                            </span>
-                          ) : null}
-                          {showPill ? (
-                            <span className={`mb-2.5 inline-block max-w-full truncate rounded-full border-2 border-txt px-2 py-0.5 text-[11px] font-bold ${tone}`}>
-                              {badge}
-                            </span>
-                          ) : null}
-                          <span className={`hd max-w-full leading-tight font-extrabold break-words ${fullAmount(head).length > 8 ? "text-lg" : "text-2xl"}`}>
-                            {fullAmount(head)}
-                          </span>
-                          {[detail, item.note].filter(Boolean).map((line) => (
-                            <span key={line} className="mt-1 text-[11px] leading-snug text-mut">
-                              {line}
-                            </span>
-                          ))}
-                          <span className="mt-auto pt-3">
-                            <span className="inline-block rounded-lg bg-txt px-2.5 py-1 text-sm font-bold whitespace-nowrap text-yellow">
-                              {rp(item.price)}
-                            </span>
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-                );
-              })}
-            </section>
-          </div>
-
-          <aside className="card hidden overflow-hidden lg:sticky lg:top-24 lg:block">
-            <p className="border-b-2 border-txt bg-yellow px-5 py-4 font-extrabold">Detail pesanan</p>
-            <div className="p-5">
-              <dl className="grid gap-3 text-sm">
-                {[
-                  ["Layanan", catalog.title],
-                  ["Produk", fullAmount(selectedItem?.name ?? "-")],
-                  [targetLabel, target || "-"],
-                ].map(([label, value]) => (
-                  <div key={label} className="flex justify-between gap-4">
-                    <dt className="text-mut">{label}</dt>
-                    <dd className="text-right font-semibold break-all">{value}</dd>
+                        {field.options?.map((option) => (
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <input
+                        id={`field-${field.key}`}
+                        value={values[field.key] ?? ""}
+                        onChange={(event) => setValue(field.key, event.target.value)}
+                        inputMode={field.type === "number" ? "numeric" : "text"}
+                        autoComplete="off"
+                        placeholder={field.placeholder}
+                        className={inputClass}
+                      />
+                    )}
+                    {field.hint ? <p className="mt-1.5 text-[11px] text-mut">{field.hint}</p> : null}
                   </div>
                 ))}
-              </dl>
-              <div className="mt-4 flex items-center justify-between gap-3 border-t border-dashed border-txt/20 pt-4">
-                <span className="text-sm text-mut">Total</span>
-                <span className="hd text-2xl font-bold">{rp(selectedItem?.price ?? 0)}</span>
               </div>
-              <button
-                type="button"
-                onClick={openPayment}
-                className="btn mt-4 w-full bg-yellow"
-              >
-                Bayar sekarang
-              </button>
-              {error ? <p className="mt-3 text-sm text-danger">{error}</p> : null}
-              <p className="mt-3 text-center text-xs text-mut">Bayar pakai QRIS, tanpa daftar akun.</p>
+            ) : (
+              <p className="mt-4 rounded-xl border-2 border-txt/20 px-4 py-3 text-sm text-mut">
+                {activeGroupDef?.note ?? "Kode dikirim otomatis setelah pembayaran."}
+              </p>
+            )
+          ) : (
+            <>
+              <input
+                value={number}
+                onChange={(event) => setNumber(event.target.value)}
+                inputMode="numeric"
+                autoComplete="off"
+                placeholder={catalog.placeholder}
+                aria-label={catalog.label}
+                className={`mt-4 ${inputClass}`}
+              />
+
+              {catalog.detectOperator ? (
+                operator ? (
+                  <p className="mt-2 text-[13px] text-mint">
+                    ✓ Terdeteksi: <b>{operator.name}</b>
+                  </p>
+                ) : number.replace(/\D/g, "").length >= 4 ? (
+                  <p className="mt-2 text-[13px] text-danger">Operator tidak dikenali, cek lagi nomornya.</p>
+                ) : null
+              ) : null}
+            </>
+          )}
+
+          {catalog.detectOperator ? (
+            <ul className="mt-4 grid grid-cols-3 gap-2" aria-label="Operator yang didukung">
+              {OPERATORS.map((op) => {
+                const active = operator?.name === op.name;
+                return (
+                  <li
+                    key={op.name}
+                    className={`relative flex h-[48px] items-center justify-center rounded-xl border-2 bg-panel px-2 transition ${
+                      active ? "border-txt shadow-[3px_3px_0_#ffd23f]" : "border-txt/15 opacity-45 grayscale"
+                    }`}
+                  >
+                    {op.logo ? (
+                      <BrandImage src={op.logo} alt={op.name} sizes="90px" className="object-contain p-1.5" />
+                    ) : (
+                      <span className="rounded bg-txt px-1.5 py-0.5 text-[11px] font-extrabold text-panel">tri.</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
+        </section>
+
+        <div className="min-w-0 lg:col-start-2 lg:row-span-3 lg:row-start-1">
+          <StepTitle number={2}>Pilih produk</StepTitle>
+
+          {catalog.tabs ? (
+            <div className="no-scrollbar mt-5 flex gap-2 overflow-x-auto pb-1 lg:flex-wrap" role="tablist" aria-label="Pilih kategori produk">
+              {catalog.groups.map((group, index) => (
+                <button
+                  key={group.name}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeGroup === index}
+                  onClick={() => switchGroup(index)}
+                  className={`shrink-0 cursor-pointer rounded-full border-2 border-txt px-4 py-2 text-sm font-bold whitespace-nowrap ${
+                    activeGroup === index ? "bg-txt text-yellow" : "bg-panel hover:bg-yellow"
+                  }`}
+                >
+                  {group.name}
+                </button>
+              ))}
             </div>
-          </aside>
+          ) : null}
+
+          {catalog.groups.length === 0 ? (
+            <p className="card mt-5 p-5 text-sm text-mut">Layanan ini belum tersedia. Coba lagi nanti ya.</p>
+          ) : null}
+
+          {visibleGroups.map(({ group, groupIndex }) => {
+            const marks = highlights(group.items);
+            return (
+              <section key={group.name} className="mt-7">
+                <h2 className="text-lg font-extrabold">{group.name}</h2>
+                {group.note ? <p className="mt-0.5 text-xs text-mut">{group.note}</p> : null}
+
+                <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {group.items.map((item, itemIndex) => {
+                    const isSelected = selected?.group === groupIndex && selected?.item === itemIndex;
+                    // "Data Nasional 2 GB · 3 hari" -> judul + masa aktif di bawahnya.
+                    const [title, detail] = item.name.split(" · ");
+                    const highlight = marks.get(itemIndex);
+                    return (
+                      <button
+                        key={item.name}
+                        type="button"
+                        onClick={() => choose(groupIndex, itemIndex)}
+                        aria-pressed={isSelected}
+                        aria-label={`${item.name}, ${rp(item.price)}`}
+                        className={`relative flex cursor-pointer flex-col rounded-2xl border-2 border-txt p-4 text-left transition ${
+                          isSelected
+                            ? "translate-x-0.5 translate-y-0.5 bg-yellow shadow-[2px_2px_0_#111]"
+                            : "bg-panel shadow-hard-sm hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_#111]"
+                        }`}
+                      >
+                        {highlight ? (
+                          <span
+                            className={`absolute -top-2.5 right-2 rotate-3 rounded-md border-2 border-txt px-2 py-0.5 text-[10px] font-extrabold text-panel ${
+                              highlight === "Termurah" ? "bg-mint" : "bg-[#d92d20]"
+                            }`}
+                          >
+                            {highlight}
+                          </span>
+                        ) : null}
+                        {isSelected ? (
+                          <span aria-hidden="true" className="absolute -top-2 -left-2 flex h-6 w-6 items-center justify-center rounded-full bg-txt text-xs font-bold text-yellow">
+                            ✓
+                          </span>
+                        ) : null}
+                        <span className="leading-snug font-bold break-words">{fullAmount(title)}</span>
+                        {[detail, item.note].filter(Boolean).map((line) => (
+                          <span key={line} className="mt-0.5 text-xs text-mut">
+                            {line}
+                          </span>
+                        ))}
+                        <span className={`mt-auto pt-2 text-lg font-extrabold ${isSelected ? "text-txt" : "text-mint"}`}>
+                          {rp(item.price)}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
+
+          {needsNumberForData ? (
+            <p className="card mt-7 p-5 text-sm text-mut">Isi nomor HP dulu untuk melihat paket data operatormu.</p>
+          ) : null}
         </div>
+
+        <aside className="card hidden p-6 lg:sticky lg:top-6 lg:row-start-3 lg:block">
+          <StepTitle number={3}>Ringkasan</StepTitle>
+          <dl className="mt-4 grid gap-3 text-sm">
+            {[
+              ["Produk", fullAmount(selectedItem?.name ?? "-")],
+              [targetLabel, target || "-"],
+            ].map(([label, value]) => (
+              <div key={label} className="flex justify-between gap-4">
+                <dt className="text-mut">{label}</dt>
+                <dd className="text-right font-semibold break-all">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-4 flex items-center justify-between gap-3 border-t-2 border-dashed border-txt/25 pt-4">
+            <span className="text-sm text-mut">Total</span>
+            <span className="hd text-2xl font-extrabold">{rp(selectedItem?.price ?? 0)}</span>
+          </div>
+          <button type="button" onClick={openPayment} className="btn mt-4 w-full bg-yellow">
+            Bayar sekarang
+          </button>
+          {error ? <p className="mt-3 text-sm text-danger">{error}</p> : null}
+        </aside>
       </main>
 
       {/* Action bar mobile: pilih produk + total selalu kelihatan tanpa scroll jauh */}
@@ -511,14 +415,12 @@ export function ProductView({
         <div className="border-t-2 border-txt bg-panel px-5 py-3">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="truncate text-xs text-mut">{selectedItem ? fullAmount(selectedItem.name) : "Belum ada produk dipilih"}</p>
+              <p className="truncate text-xs text-mut">
+                {selectedItem ? fullAmount(selectedItem.name) : "Belum ada produk dipilih"}
+              </p>
               <p className="hd text-xl font-bold">{rp(selectedItem?.price ?? 0)}</p>
             </div>
-            <button
-              type="button"
-              onClick={openPayment}
-              className="btn shrink-0 bg-yellow px-8"
-            >
+            <button type="button" onClick={openPayment} className="btn shrink-0 bg-yellow px-8">
               Bayar
             </button>
           </div>
@@ -540,16 +442,14 @@ export function ProductView({
         methods={methods}
         qrisImageUrl={qrisImageUrl}
       />
-    </div>
+    </>
   );
 }
 
 function StepTitle({ number, children }: { number: number; children: React.ReactNode }) {
   return (
-    <p className="flex items-center gap-3 font-semibold">
-      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-txt text-sm text-yellow">
-        {number}
-      </span>
+    <p className="flex items-center gap-3 font-extrabold">
+      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-txt text-sm text-yellow">{number}</span>
       {children}
     </p>
   );

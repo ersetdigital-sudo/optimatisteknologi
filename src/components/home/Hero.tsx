@@ -8,7 +8,7 @@ const FACTS = [
 
 const TILES = [
   { href: "/pulsa", name: "Pulsa", desc: "Semua operator nasional", tone: "y", icon: <><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></> },
-  { href: "/pulsa?jenis=data", name: "Paket Data", desc: "Kuota harian hingga bulanan", tone: "w", tilt: "rotate-2", icon: <path d="M2 9a15 15 0 0120 0M5 13a10 10 0 0114 0M8.5 16.5a5 5 0 017 0" /> },
+  { href: "/pulsa", name: "Paket Data", desc: "Kuota harian hingga bulanan", tone: "w", tilt: "rotate-2", icon: <path d="M2 9a15 15 0 0120 0M5 13a10 10 0 0114 0M8.5 16.5a5 5 0 017 0" /> },
   { href: "/pln", name: "Token PLN", desc: "Token listrik prabayar", tone: "k", icon: <path d="M13 2L4 14h7l-1 8 9-12h-7z" /> },
   { href: "/ewallet", name: "E-Wallet", desc: "Saldo DANA, OVO, GoPay", tone: "w", icon: <><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20" /></> },
   { href: "/game", name: "Top Up Game", desc: "Diamond, UC, dan lainnya", tone: "g", tilt: "-rotate-2", icon: <><rect x="2" y="7" width="20" height="11" rx="4" /><path d="M7 11v3M5.5 12.5h3" /></> },
