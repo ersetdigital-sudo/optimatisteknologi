@@ -404,7 +404,10 @@ export function ProductView({
                 const marks = highlights(group.items);
                 return (
                 <div key={group.name} className="mt-5">
-                  <h2 className="text-sm font-semibold">{group.name}</h2>
+                  <h2 className="text-sm font-semibold">
+                    {group.name}
+                    {catalog.key === "game" ? ` · isi ${itemLabel(group.items[0].name).sub}` : ""}
+                  </h2>
                   {group.note ? <p className="mt-0.5 text-xs text-mut">{group.note}</p> : null}
 
                   <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
@@ -417,6 +420,8 @@ export function ProductView({
                       const badge = days?.[1] ?? (item.name.includes("Pass") ? "Pass" : sub || catalog.title);
                       const UnitIcon = group.operator ? Wifi : badge === "Pass" ? Ticket : badge === "Diamond" ? Gem : UNIT_ICONS[catalog.key] ?? Coins;
                       const highlight = marks.get(itemIndex);
+                      const showPill = Boolean(days) || item.name.includes("Pass");
+                      const tone = isSelected ? "bg-panel" : (UNIT_TONES[catalog.key] ?? "bg-yellow");
                       return (
                         <button
                           key={item.name}
@@ -431,7 +436,7 @@ export function ProductView({
                           {highlight ? (
                             <span
                               className={`absolute -top-2.5 right-2 rotate-3 rounded-md border-2 border-txt px-2 py-0.5 text-[10px] font-extrabold ${
-                                highlight === "Termurah" ? "bg-mint text-panel" : "bg-[#ff5a5f] text-txt"
+                                highlight === "Termurah" ? "bg-mint text-panel" : "bg-[#d92d20] text-panel"
                               }`}
                             >
                               {highlight}
@@ -442,12 +447,21 @@ export function ProductView({
                               ✓
                             </span>
                           ) : null}
-                          <span className={`inline-flex max-w-full items-center gap-1 rounded-full border-2 border-txt px-2 py-0.5 text-[11px] font-bold ${isSelected ? "bg-panel" : UNIT_TONES[catalog.key] ?? "bg-yellow"}`}>
-                            <UnitIcon aria-hidden="true" size={12} className="shrink-0" />
-                            <span className="truncate">{badge}</span>
-                          </span>
-                          <span className={`hd mt-2.5 leading-tight font-extrabold break-words ${head.length > 8 ? "text-base" : "text-2xl"}`}>
-                            {head}
+                          {showPill ? (
+                            <span className={`mb-2.5 inline-flex max-w-full items-center gap-1 rounded-full border-2 border-txt px-2 py-0.5 text-[11px] font-bold ${tone}`}>
+                              <UnitIcon aria-hidden="true" size={12} className="shrink-0" />
+                              <span className="truncate">{badge}</span>
+                            </span>
+                          ) : null}
+                          <span className="flex max-w-full items-center gap-2">
+                            {showPill ? null : (
+                              <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 border-txt ${tone}`}>
+                                <UnitIcon aria-hidden="true" size={16} />
+                              </span>
+                            )}
+                            <span className={`hd min-w-0 leading-tight font-extrabold break-words ${head.length > 8 ? "text-base" : head.length > 5 ? "text-lg" : "text-2xl"}`}>
+                              {head}
+                            </span>
                           </span>
                           {[detail, item.note].filter(Boolean).map((line) => (
                             <span key={line} className="mt-1 text-[11px] leading-snug text-mut">
