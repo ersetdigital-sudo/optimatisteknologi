@@ -12,3 +12,10 @@ export function itemLabel(name: string): { head: string; sub: string } {
     .trim();
   return { head: match[0], sub };
 }
+
+/** Untuk tampilan saja (nama di database tetap): "Pulsa 5rb" -> "Pulsa 5.000". */
+export function fullAmount(text: string): string {
+  return text.replace(/(\d+(?:[.,]\d+)?)(rb|jt)\b/g, (_match, value: string, unit: string) =>
+    (Number(value.replace(",", ".")) * (unit === "rb" ? 1_000 : 1_000_000)).toLocaleString("id-ID"),
+  );
+}

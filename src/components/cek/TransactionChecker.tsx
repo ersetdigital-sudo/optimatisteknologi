@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { formatDateTime, rp } from "@/lib/format";
+import { fullAmount } from "@/lib/item-label";
 
 type PublicStatus = "menunggu" | "diproses" | "sukses" | "gagal";
 
@@ -170,7 +171,7 @@ export function TransactionChecker() {
 
             <div className="mt-5">
               <DetailRow label="Layanan" value={order.svc} />
-              <DetailRow label="Produk" value={order.prod} />
+              <DetailRow label="Produk" value={fullAmount(order.prod)} />
               <DetailRow label="Tujuan" value={order.no} />
               <DetailRow label="Metode" value={order.met} />
               <DetailRow label="Tanggal" value={formatDateTime(order.t)} />

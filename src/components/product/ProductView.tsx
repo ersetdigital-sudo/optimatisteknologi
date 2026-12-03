@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { Coins, Gem, ShieldPlus, Smartphone, Ticket, Wallet, Wifi, Zap, type LucideIcon } from "lucide-react";
 import { useMemo, useState } from "react";
 import { BrandImage } from "@/components/BrandImage";
 import { Icon } from "@/components/Icons";
@@ -10,7 +9,7 @@ import { HEADER_TONE } from "@/data/accents";
 import { OPERATORS, detectOperator } from "@/data/operators";
 import { rp } from "@/lib/format";
 import { highlights } from "@/lib/badges";
-import { itemLabel } from "@/lib/item-label";
+import { fullAmount, itemLabel } from "@/lib/item-label";
 import type { IconName, ProductCatalog, ProductField, ProductItem } from "@/types";
 
 type Selection = { group: number; item: number };
@@ -22,13 +21,7 @@ const KINDS: { key: Kind; label: string }[] = [
   { key: "data", label: "Paket Data" },
 ];
 
-/** Ikon dan warna badge jenis produk di kartu nominal. */
-const UNIT_ICONS: Record<string, LucideIcon> = {
-  pulsa: Smartphone,
-  pln: Zap,
-  ewallet: Wallet,
-  bpjs: ShieldPlus,
-};
+/** Warna badge masa aktif / Pass di kartu nominal. */
 const UNIT_TONES: Record<string, string> = {
   pulsa: "bg-yellow",
   pln: "bg-[#ffe7a3]",
@@ -418,7 +411,6 @@ export function ProductView({
                       const days = sub.match(/\s*·\s*(\d+ hari)$/);
                       const detail = days ? sub.slice(0, days.index) : "";
                       const badge = days?.[1] ?? (item.name.includes("Pass") ? "Pass" : sub || catalog.title);
-                      const UnitIcon = group.operator ? Wifi : badge === "Pass" ? Ticket : badge === "Diamond" ? Gem : UNIT_ICONS[catalog.key] ?? Coins;
                       const highlight = marks.get(itemIndex);
                       const showPill = Boolean(days) || item.name.includes("Pass");
                       const tone = isSelected ? "bg-panel" : (UNIT_TONES[catalog.key] ?? "bg-yellow");
@@ -448,20 +440,12 @@ export function ProductView({
                             </span>
                           ) : null}
                           {showPill ? (
-                            <span className={`mb-2.5 inline-flex max-w-full items-center gap-1 rounded-full border-2 border-txt px-2 py-0.5 text-[11px] font-bold ${tone}`}>
-                              <UnitIcon aria-hidden="true" size={12} className="shrink-0" />
-                              <span className="truncate">{badge}</span>
+                            <span className={`mb-2.5 inline-block max-w-full truncate rounded-full border-2 border-txt px-2 py-0.5 text-[11px] font-bold ${tone}`}>
+                              {badge}
                             </span>
                           ) : null}
-                          <span className="flex max-w-full items-center gap-2">
-                            {showPill ? null : (
-                              <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 border-txt ${tone}`}>
-                                <UnitIcon aria-hidden="true" size={16} />
-                              </span>
-                            )}
-                            <span className={`hd min-w-0 leading-tight font-extrabold break-words ${head.length > 8 ? "text-base" : head.length > 5 ? "text-lg" : "text-2xl"}`}>
-                              {head}
-                            </span>
+                          <span className={`hd max-w-full leading-tight font-extrabold break-words ${fullAmount(head).length > 8 ? "text-lg" : "text-2xl"}`}>
+                            {fullAmount(head)}
                           </span>
                           {[detail, item.note].filter(Boolean).map((line) => (
                             <span key={line} className="mt-1 text-[11px] leading-snug text-mut">
@@ -489,7 +473,7 @@ export function ProductView({
               <dl className="grid gap-3 text-sm">
                 {[
                   ["Layanan", catalog.title],
-                  ["Produk", selectedItem?.name ?? "-"],
+                  ["Produk", fullAmount(selectedItem?.name ?? "-")],
                   [targetLabel, target || "-"],
                 ].map(([label, value]) => (
                   <div key={label} className="flex justify-between gap-4">
@@ -527,7 +511,7 @@ export function ProductView({
         <div className="border-t-2 border-txt bg-panel px-5 py-3">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="truncate text-xs text-mut">{selectedItem?.name ?? "Belum ada produk dipilih"}</p>
+              <p className="truncate text-xs text-mut">{selectedItem ? fullAmount(selectedItem.name) : "Belum ada produk dipilih"}</p>
               <p className="hd text-xl font-bold">{rp(selectedItem?.price ?? 0)}</p>
             </div>
             <button
@@ -548,7 +532,7 @@ export function ProductView({
         serviceLabel={targetLabel}
         serviceId={catalog.dbServiceId ?? null}
         productId={selectedItem?.dbId ?? null}
-        productName={selectedItem?.name ?? "-"}
+        productName={fullAmount(selectedItem?.name ?? "-")}
         productPrice={selectedItem?.price ?? 0}
         target={target}
         input={orderInput}
