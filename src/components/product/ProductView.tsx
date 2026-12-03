@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Coins, Gem, ShieldPlus, Smartphone, Ticket, Wallet, Wifi, Zap, type LucideIcon } from "lucide-react";
 import { useMemo, useState } from "react";
 import { BrandImage } from "@/components/BrandImage";
 import { Icon } from "@/components/Icons";
@@ -8,6 +9,7 @@ import { PaymentModal } from "@/components/payment/PaymentModal";
 import { HEADER_TONE } from "@/data/accents";
 import { OPERATORS, detectOperator } from "@/data/operators";
 import { rp } from "@/lib/format";
+import { highlights } from "@/lib/badges";
 import { itemLabel } from "@/lib/item-label";
 import type { IconName, ProductCatalog, ProductField, ProductItem } from "@/types";
 
@@ -19,6 +21,21 @@ const KINDS: { key: Kind; label: string }[] = [
   { key: "pulsa", label: "Pulsa" },
   { key: "data", label: "Paket Data" },
 ];
+
+/** Ikon dan warna badge jenis produk di kartu nominal. */
+const UNIT_ICONS: Record<string, LucideIcon> = {
+  pulsa: Smartphone,
+  pln: Zap,
+  ewallet: Wallet,
+  bpjs: ShieldPlus,
+};
+const UNIT_TONES: Record<string, string> = {
+  pulsa: "bg-yellow",
+  pln: "bg-[#ffe7a3]",
+  ewallet: "bg-[#cfe6ff]",
+  game: "bg-[#ffd3ea]",
+  bpjs: "bg-[#c9f2df]",
+};
 
 const ICONS: Record<string, IconName> = {
   pulsa: "phone",
@@ -383,7 +400,9 @@ export function ProductView({
                 </p>
               ) : null}
 
-              {visibleGroups.map(({ group, groupIndex }) => (
+              {visibleGroups.map(({ group, groupIndex }) => {
+                const marks = highlights(group.items);
+                return (
                 <div key={group.name} className="mt-5">
                   <h2 className="text-sm font-semibold">{group.name}</h2>
                   {group.note ? <p className="mt-0.5 text-xs text-mut">{group.note}</p> : null}
@@ -392,6 +411,12 @@ export function ProductView({
                     {group.items.map((item, itemIndex) => {
                       const isSelected = selected?.group === groupIndex && selected?.item === itemIndex;
                       const { head, sub } = itemLabel(item.name);
+                      // "AIGO Mini · 3 hari" -> badge "3 hari", keterangan "AIGO Mini".
+                      const days = sub.match(/\s*·\s*(\d+ hari)$/);
+                      const detail = days ? sub.slice(0, days.index) : "";
+                      const badge = days?.[1] ?? (item.name.includes("Pass") ? "Pass" : sub || catalog.title);
+                      const UnitIcon = group.operator ? Wifi : badge === "Pass" ? Ticket : badge === "Diamond" ? Gem : UNIT_ICONS[catalog.key] ?? Coins;
+                      const highlight = marks.get(itemIndex);
                       return (
                         <button
                           key={item.name}
@@ -399,35 +424,48 @@ export function ProductView({
                           onClick={() => choose(groupIndex, itemIndex)}
                           aria-pressed={isSelected}
                           aria-label={`${item.name}, ${rp(item.price)}`}
-                          className={`relative flex cursor-pointer flex-col rounded-xl border-2 p-3.5 text-left transition ${
-                            isSelected
-                              ? "border-txt bg-yellow shadow-hard-sm"
-                              : "border-txt/25 bg-panel hover:border-txt hover:shadow-hard-sm"
+                          className={`relative flex cursor-pointer flex-col items-start rounded-xl border-2 border-txt p-3 text-left transition ${
+                            isSelected ? "translate-x-0.5 translate-y-0.5 bg-yellow shadow-[2px_2px_0_#111]" : "bg-panel shadow-hard-sm hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_#111]"
                           }`}
                         >
-                          {isSelected ? (
+                          {highlight ? (
                             <span
-                              aria-hidden="true"
-                              className="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-(--accent) text-xs font-bold text-white"
+                              className={`absolute -top-2.5 right-2 rotate-3 rounded-md border-2 border-txt px-2 py-0.5 text-[10px] font-extrabold ${
+                                highlight === "Termurah" ? "bg-mint text-panel" : "bg-[#ff5a5f] text-txt"
+                              }`}
                             >
+                              {highlight}
+                            </span>
+                          ) : null}
+                          {isSelected ? (
+                            <span aria-hidden="true" className="absolute -top-2 -left-2 flex h-6 w-6 items-center justify-center rounded-full bg-txt text-xs font-bold text-yellow">
                               ✓
                             </span>
                           ) : null}
-                          <span className={`hd leading-tight font-bold break-words ${head.length > 8 ? "text-base" : "text-xl"}`}>
+                          <span className={`inline-flex max-w-full items-center gap-1 rounded-full border-2 border-txt px-2 py-0.5 text-[11px] font-bold ${isSelected ? "bg-panel" : UNIT_TONES[catalog.key] ?? "bg-yellow"}`}>
+                            <UnitIcon aria-hidden="true" size={12} className="shrink-0" />
+                            <span className="truncate">{badge}</span>
+                          </span>
+                          <span className={`hd mt-2.5 leading-tight font-extrabold break-words ${head.length > 8 ? "text-base" : "text-2xl"}`}>
                             {head}
                           </span>
-                          {[sub, item.note].filter(Boolean).map((line) => (
+                          {[detail, item.note].filter(Boolean).map((line) => (
                             <span key={line} className="mt-1 text-[11px] leading-snug text-mut">
                               {line}
                             </span>
                           ))}
-                          <span className="mt-auto pt-3 text-sm font-bold text-(--accent)">{rp(item.price)}</span>
+                          <span className="mt-auto pt-3">
+                            <span className="inline-block rounded-lg bg-txt px-2.5 py-1 text-sm font-bold whitespace-nowrap text-yellow">
+                              {rp(item.price)}
+                            </span>
+                          </span>
                         </button>
                       );
                     })}
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </section>
           </div>
 
