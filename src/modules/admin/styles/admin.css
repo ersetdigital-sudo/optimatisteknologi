@@ -1778,16 +1778,17 @@ body:has(.admin-root) {
   font-family: var(--font-jakarta), system-ui, sans-serif;
 }
 
+/* Bentuk lembut: garis tipis dan bayangan halus; warna brand di menu aktif, tombol, statistik utama. */
 .admin-root .adm-side {
-  border-right: 2px solid #111;
+  border-right: 1px solid var(--adm-line);
 }
 
 .admin-root .adm-side-brand {
-  border-bottom: 2px solid #111;
+  border-bottom: 1px solid var(--adm-line);
 }
 
 .admin-root .adm-side-foot {
-  border-top: 2px solid #111;
+  border-top: 1px solid var(--adm-line);
 }
 
 .admin-root .adm-side-brand span,
@@ -1796,14 +1797,12 @@ body:has(.admin-root) {
 }
 
 .admin-root .adm-nav-link:hover {
-  background: #fff1bf;
+  background: #fff6d6;
 }
 
 .admin-root .adm-nav-link.is-active {
   background: var(--adm-yellow);
   color: #111;
-  box-shadow: 3px 3px 0 #111;
-  border: 2px solid #111;
 }
 
 .admin-root .adm-nav-link.is-active .adm-nav-badge {
@@ -1814,54 +1813,42 @@ body:has(.admin-root) {
 .admin-root .adm-card,
 .admin-root .adm-stat,
 .admin-root .adm-login-card {
-  border: 2px solid #111;
+  border: 1px solid var(--adm-line);
   border-radius: 16px;
-  box-shadow: 5px 5px 0 #111;
+  box-shadow: 0 1px 2px rgb(17 17 17 / 5%), 0 8px 20px rgb(17 17 17 / 5%);
 }
 
 .admin-root .adm-stat:first-child {
   background: var(--adm-yellow);
+  border-color: var(--adm-yellow);
 }
 
 .admin-root .adm-btn {
-  border: 2px solid #111;
+  border: 1px solid transparent;
   border-radius: 10px;
   background: var(--adm-yellow);
   color: #111;
-  box-shadow: 3px 3px 0 #111;
 }
 
 .admin-root .adm-btn:hover:not(:disabled) {
   opacity: 1;
-  transform: translate(1px, 1px);
-  box-shadow: 2px 2px 0 #111;
+  filter: brightness(0.95);
 }
 
 .admin-root .adm-btn-out {
   background: #fff;
+  border-color: var(--adm-line);
 }
 
 .admin-root .adm-btn-danger {
   background: #fff;
+  border-color: var(--adm-line);
   color: var(--adm-red);
 }
 
 .admin-root .adm-login-left {
   background: #111;
-  border-top: 6px solid var(--adm-yellow);
-}
-
-.admin-root .adm-login-left .adm-brandmark {
-  background-color: var(--adm-yellow) !important;
-  color: #111;
-}
-
-.admin-root .adm-nav-link {
-  border: 2px solid transparent;
-}
-
-.admin-root .adm-nav-link.is-active {
-  border-color: #111;
+  border-top: 4px solid var(--adm-yellow);
 }
 
 .admin-root .adm-side-brand b {
