@@ -60,7 +60,7 @@ export function Hero() {
         </dl>
       </div>
 
-      <ul id="layanan" className="grid scroll-mt-6 grid-cols-2 gap-4">
+      <ul className="grid grid-cols-2 gap-4">
         {TILES.map((tile) => (
           <li key={tile.name} className={tile.tilt}>
             <Link
